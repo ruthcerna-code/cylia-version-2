@@ -76,7 +76,7 @@ export function PlusNoticeProvider({ children }: { children: React.ReactNode }) 
             aria-describedby="plus-aviso-texto"
             className="w-full max-w-[400px] rounded-[28px] bg-[#FFF8EE] px-5 pb-5 pt-6 text-center shadow-[0_16px_40px_rgba(27,31,94,0.25)]"
           >
-            <span className="inline-flex items-center rounded-full bg-[#FCE883] px-3 py-1 text-xs font-extrabold tracking-wide text-[#153E40]">CYCLIA PLUS</span>
+            <span className="inline-flex items-center rounded-full bg-[#FCE883] px-3 py-1 text-xs font-extrabold tracking-wide text-[#153E40]">CAMILAPP PLUS</span>
             <h2 id="plus-aviso-titulo" className="mb-0 mt-3 text-xl font-extrabold text-[#153E40]">{PLUS_NOTICE_TITLE}</h2>
             <p id="plus-aviso-texto" className="mb-0 mt-2 text-[15px] leading-relaxed text-[#245456]">{plusNoticeText(pending.feature)}</p>
             <p className="mb-0 mt-2 text-sm leading-relaxed text-[#3E6466]">{PLUS_FEATURES[pending.feature].detail}</p>

@@ -29,7 +29,7 @@ export default function DayFocusCard({
         <h2 id="foco-titulo" className="m-0 text-xl font-extrabold">Tu foco de hoy</h2>
         <p className="m-0 mt-1 text-sm text-[#245456]">{freeTimeLine(focus)}</p>
         {!energy && (
-          <p className="m-0 mt-1 text-xs text-[#3E6466]">Sin tu energía de hoy, Cyclia ordena por fecha límite e importancia.</p>
+          <p className="m-0 mt-1 text-xs text-[#3E6466]">Sin tu energía de hoy, Camilapp ordena por fecha límite e importancia.</p>
         )}
       </div>
 
@@ -95,7 +95,7 @@ export default function DayFocusCard({
           )}
         </div>
       )}
-      <p className="m-0 text-xs text-[#3E6466]">Es una sugerencia: Cyclia no mueve nada sin que tú lo cambies.</p>
+      <p className="m-0 text-xs text-[#3E6466]">Es una sugerencia: Camilapp no mueve nada sin que tú lo cambies.</p>
     </section>
   );
 }

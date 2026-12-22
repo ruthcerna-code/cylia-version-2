@@ -219,7 +219,7 @@ export default function OrganizaTuDia({
           onClick={() => { void requestPlus('cyclia_asiste').then(() => setAssistOpen(true)); }}
           className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FCE883] text-[15px] font-extrabold text-[#153E40]"
         >
-          Cyclia te asiste <PlusBadge />
+          Camilapp te asiste <PlusBadge />
         </button>
         {openToday && !undoAvailable && (
           <button

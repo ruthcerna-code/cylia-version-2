@@ -10,7 +10,7 @@ export const PHASE_DETAILS: Record<MenstrualPhase, PhaseInfo> = {
     cellHex: "#FFC0CB",
     textHex: "#153E40",
     description: "El día 1 es el inicio de la regla. Muchas mujeres reportan más ganas de ir más lento. Tu energía es la que marques en el registro.",
-    hormones: "Cyclia no mide hormonas. Algunas descripciones de estos días hablan de estrógeno y progesterona más bajos.",
+    hormones: "Camilapp no mide hormonas. Algunas descripciones de estos días hablan de estrógeno y progesterona más bajos.",
     stats: {
       concentration: 50,
       creativity: 60,
@@ -37,7 +37,7 @@ export const PHASE_DETAILS: Record<MenstrualPhase, PhaseInfo> = {
     cellHex: "#FF8243",
     textHex: "#153E40",
     description: "Muchas mujeres reportan más foco y más ganas de empezar cosas. Si tu registro dice otra cosa, manda el registro.",
-    hormones: "Cyclia no mide hormonas. Algunas descripciones de estos días hablan de un ascenso del estrógeno.",
+    hormones: "Camilapp no mide hormonas. Algunas descripciones de estos días hablan de un ascenso del estrógeno.",
     stats: {
       concentration: 80,
       creativity: 95,
@@ -64,14 +64,14 @@ export const PHASE_DETAILS: Record<MenstrualPhase, PhaseInfo> = {
     cellHex: "#FCE883",
     textHex: "#153E40",
     description: "Muchas mujeres reportan un ánimo más abierto. Esta fase no calcula fertilidad ni mide hormonas.",
-    hormones: "Cyclia no mide hormonas. Algunas descripciones de estos días hablan de un pico de estrógeno. No es un cálculo de fertilidad.",
+    hormones: "Camilapp no mide hormonas. Algunas descripciones de estos días hablan de un pico de estrógeno. No es un cálculo de fertilidad.",
     stats: {
       concentration: 75,
       creativity: 85,
       physicalEnergy: 95
     },
     tips: [
-      "No es una ventana de fertilidad. Cyclia no la calcula.",
+      "No es una ventana de fertilidad. Camilapp no la calcula.",
       "Conversar o presentar es una opción si te sientes con ganas.",
       "Un movimiento más intenso es una opción solo si tu registro marca energía alta.",
       "Estar con otras personas es una opción, no un requisito."
@@ -91,7 +91,7 @@ export const PHASE_DETAILS: Record<MenstrualPhase, PhaseInfo> = {
     cellHex: "#069494",
     textHex: "#FFF8EE",
     description: "Muchas mujeres reportan un ritmo más reflexivo y, a ratos, más sensibilidad. Tu ánimo es el que marques en el registro.",
-    hormones: "Cyclia no mide hormonas. Algunas descripciones de estos días hablan de la progesterona.",
+    hormones: "Camilapp no mide hormonas. Algunas descripciones de estos días hablan de la progesterona.",
     stats: {
       concentration: 85,
       creativity: 40,

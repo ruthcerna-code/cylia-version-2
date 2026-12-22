@@ -159,7 +159,7 @@ export default function MovementCard({
       )}
       {!result.blocked && hasCondition && <p className="m-0 mt-3 text-xs leading-relaxed text-[#3E6466]">{CONDITION_MESSAGE}</p>}
       {note && <p className="m-0 mt-2 text-xs text-[#3E6466]" role="status">{note}</p>}
-      <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#3E6466]">Cyclia es educativa: estas ideas no reemplazan la indicación de un profesional.</p>
+      <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#3E6466]">Camilapp es educativa: estas ideas no reemplazan la indicación de un profesional.</p>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-# Auditoría del repositorio Cyclia
+# Auditoría del repositorio Camilapp
 
 Fecha: 18-11-2026 · Rama `correccion-reglas-firestore` = `develop` en GitHub (`559dae8`) · 30 commits.
 
@@ -40,9 +40,9 @@ cylia-version-2/
 │   ├── consentCopy.ts        Textos legales del consentimiento y su versión
 │   ├── dataExport.ts         Botón «Exportar mis datos»
 │   ├── components/           Pantallas y tarjetas (27 archivos)
-│   │   └── plan/             «Organiza tu día»: lista, fila de actividad, crear, Cyclia te asiste, día difícil (8 archivos)
+│   │   └── plan/             «Organiza tu día»: lista, fila de actividad, crear, Camilapp te asiste, día difícil (8 archivos)
 │   ├── utils/                Cálculos sin pantalla: ciclo, modos y alertas, registros, patrones, movimiento, validaciones (14 archivos)
-│   ├── plan/                 Lógica del plan del día y de la IA: propuesta de duración, Cyclia te asiste, día difícil, patrón del mes (5 archivos)
+│   ├── plan/                 Lógica del plan del día y de la IA: propuesta de duración, Camilapp te asiste, día difícil, patrón del mes (5 archivos)
 │   ├── catalog/              Catálogo de salud física: el CSV y movementCatalog.ts generado
 │   ├── plus/                 Lista de funciones Plus y el aviso «es de pago»
 │   └── focus/                ⚠️ «Mi Foco» de una versión anterior: no lo usa ninguna pantalla
@@ -137,7 +137,7 @@ Navegador (src/)  ──Firebase SDK──▶  Firebase Auth + Firestore (users/
 - Junto con ellos quedan sin uso 5 funciones de `firebase.ts`: `loadFocusDoc`, `saveFocusDoc`, `deleteFocusDoc`, `loadDayPlan` y `saveDayPlan`.
 
 **E2. Bloques que nunca se muestran en `App.tsx`.**
-- Tres bloques `{false && …}` (líneas 988, 1003 y 1013: «Bienvenida a Cyclia», «Progreso diario» y «Hábitos de hoy»).
+- Tres bloques `{false && …}` (líneas 988, 1003 y 1013: «Bienvenida a Camilapp», «Progreso diario» y «Hábitos de hoy»).
 - Una columna con `className="hidden"` (línea 1150).
 - En total son unas 150 líneas que sí viajan al teléfono, aunque nunca se ven.
 

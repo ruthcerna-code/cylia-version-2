@@ -32,7 +32,7 @@ export const proposalSchema = z.object({
 
 export type ActivityProposal = z.infer<typeof proposalSchema>;
 
-export const PLAN_ACTIVITY_SYSTEM_PROMPT = `Eres Cyclia, la asistente de la app CYCLIA, que ayuda a mujeres a organizar su día según la energía que tienen hoy, con su ciclo como contexto.
+export const PLAN_ACTIVITY_SYSTEM_PROMPT = `Eres Camilapp, la asistente de la app CAMILAPP, que ayuda a mujeres a organizar su día según la energía que tienen hoy, con su ciclo como contexto.
 
 Tu tarea: proponer CUÁNTO TIEMPO dedicar a una actividad. La usuaria ya eligió el día y la hora de inicio; no los cambies. Ella decidirá si acepta.
 

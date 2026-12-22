@@ -1,6 +1,6 @@
-# Acceso de Cyclia
+# Acceso de Camilapp
 
-Cyclia guarda los datos en Cloud Firestore, proyecto `cyclia-mvp`. La sesión de correo entra con Firebase Auth.
+Camilapp guarda los datos en Cloud Firestore, proyecto `cyclia-mvp`. La sesión de correo entra con Firebase Auth.
 
 Cada persona autenticada solo puede leer y escribir sus propios documentos, bajo `users/{uid}`. El identificador de la sesión tiene que ser el `uid` de Firebase.
 
@@ -9,7 +9,7 @@ Cada persona autenticada solo puede leer y escribir sus propios documentos, bajo
 | Perfil (desde los 18 años) | `users/{uid}` | La dueña |
 | Registro del día | `users/{uid}/daily_logs/{fecha}` | La dueña |
 | Reglas del ciclo | `users/{uid}/period_records/{id}` | La dueña |
-| Chat con Cyclia | `users/{uid}/messages/{id}` | La dueña |
+| Chat con Camilapp | `users/{uid}/messages/{id}` | La dueña |
 | Actividades | `users/{uid}/activities/{id}` | La dueña |
 | Tu movimiento de hoy | `users/{uid}/movement_days/{fecha}` | La dueña |
 | Tu patrón del mes | `users/{uid}/behavior/mes-{N}` | La dueña |

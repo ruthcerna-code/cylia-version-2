@@ -26,7 +26,7 @@ export default function WelcomeScreen({
         <header className="flex items-center gap-4">
           <Cira size={80} />
           <div className="min-w-0">
-            <h1 className="m-0 text-[36px] font-normal leading-[1.1]">Cyclia</h1>
+            <h1 className="m-0 text-[36px] font-normal leading-[1.1]">Camilapp</h1>
             <p className="m-0 mt-2 max-w-[36ch] text-base leading-normal">{subtitle}</p>
           </div>
         </header>
@@ -38,7 +38,7 @@ export default function WelcomeScreen({
             <button type="button" onClick={onSecondary} className="flex h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#FCE883] text-base font-semibold text-[#153E40]">{secondaryLabel}</button>
           )}
           {extra}
-          <p className="m-0 text-center text-sm text-[#3E6466]">Cyclia es educativa y de bienestar: no reemplaza a un profesional de salud.</p>
+          <p className="m-0 text-center text-sm text-[#3E6466]">Camilapp es educativa y de bienestar: no reemplaza a un profesional de salud.</p>
         </div>
       </div>
     </div>

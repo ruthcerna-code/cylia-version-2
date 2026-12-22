@@ -15,7 +15,7 @@ export const ACTIVITY_COLORS: Record<ActivityColor, { label: string; hex: string
 
 export const ACTIVITY_COLOR_KEYS = Object.keys(ACTIVITY_COLORS) as ActivityColor[];
 
-/** Default stripe when she did not choose a color: Cyclia's lavender blue. */
+/** Default stripe when she did not choose a color: Camilapp's lavender blue. */
 export const DEFAULT_STRIPE = '#FFD3BC';
 
 export const ALERT_OPTIONS: Record<AlertKey, string> = {
@@ -87,7 +87,7 @@ export function taskStatus(activity: Pick<ScheduledActivity, 'date' | 'startTime
   return 'pendiente';
 }
 
-/** The activity's checklist: its subtasks, or its Cyclia steps as unchecked subtasks. */
+/** The activity's checklist: its subtasks, or its Camilapp steps as unchecked subtasks. */
 export function subtasksOf(activity: Pick<ScheduledActivity, 'subtasks' | 'steps'>): Subtask[] {
   if (activity.subtasks) return activity.subtasks;
   return activity.steps.map((step, index) => ({ id: `paso-${index}`, title: step.action, done: false }));

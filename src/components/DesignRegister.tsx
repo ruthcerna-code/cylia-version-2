@@ -170,7 +170,7 @@ export default function DesignRegister({
     <div className="flex flex-col gap-3 pb-4">
       <header className="flex flex-col gap-1 px-1 pt-6">
         {onBack && <button type="button" onClick={onBack} className="mb-1 w-fit cursor-pointer py-2 text-sm font-semibold text-[#069494]">← Mi ciclo</button>}
-        <span className="font-serif text-[15px] tracking-[0.18em] text-[#069494]">CYCLIA</span>
+        <span className="font-serif text-[15px] tracking-[0.18em] text-[#069494]">CAMILAPP</span>
         <h1 className="m-0 text-[28px] font-extrabold text-[#153E40]">¿Cómo estás hoy?</h1>
         <p className="m-0 text-sm text-[#3E6466]">{dateLabel} · Día {cycleDay} · {phaseLabel}</p>
         <div className="mt-2 flex gap-1" aria-hidden="true">
@@ -264,7 +264,7 @@ export default function DesignRegister({
               <Choice key={item.value} selected={fluid === item.value} onClick={() => setFluid((current) => current === item.value ? '' : item.value)}>{item.label}</Choice>
             ))}
           </div>
-          <p className="m-0 text-[12px] leading-relaxed text-[#3E6466]">Clara de huevo es una descripción. Muchas mujeres la asocian con días fértiles. Cyclia no calcula fertilidad.</p>
+          <p className="m-0 text-[12px] leading-relaxed text-[#3E6466]">Clara de huevo es una descripción. Muchas mujeres la asocian con días fértiles. Camilapp no calcula fertilidad.</p>
         </fieldset>
         <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
           <legend className="p-0 text-sm font-extrabold">Sensaciones</legend>
@@ -341,7 +341,7 @@ export default function DesignRegister({
         {([
           { label: '¿Cómo dormiste?', value: sleepDetails, set: setSleepDetails, placeholder: 'Ej.: 7 horas, me desperté una vez' },
           { label: 'Hábitos de hoy', value: behavior, set: setBehavior, placeholder: 'Ej.: caminé 30 min, mucho café' },
-          { label: 'Notas para Cyclia', value: notes, set: setNotes, placeholder: 'Algo que quieras que Cyclia tenga en cuenta' },
+          { label: 'Notas para Camilapp', value: notes, set: setNotes, placeholder: 'Algo que quieras que Camilapp tenga en cuenta' },
         ] satisfies { label: string; value: string; set: (next: string) => void; placeholder: string }[]).map((field) => (
           <label key={field.label} className="flex flex-col gap-1.5 text-sm font-extrabold">
             {field.label}

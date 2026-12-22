@@ -33,8 +33,8 @@ function ReportView({ report, logs, today }: { report: BehaviorReport; logs: Rec
       {report.sugerencia && <p className="m-0 rounded-2xl bg-[#FFF6CF] px-3 py-2 text-sm text-[#153E40]">{report.sugerencia}</p>}
       <p className="m-0 text-xs text-[#3E6466]">
         {report.fuente === 'ia'
-          ? 'Lo escribió la IA de Cyclia a partir de las cifras de tu mes. No es un diagnóstico.'
-          : 'Lo armó Cyclia con las cifras de tu mes, sin IA. No es un diagnóstico.'}
+          ? 'Lo escribió la IA de Camilapp a partir de las cifras de tu mes. No es un diagnóstico.'
+          : 'Lo armó Camilapp con las cifras de tu mes, sin IA. No es un diagnóstico.'}
       </p>
     </div>
   );
@@ -106,7 +106,7 @@ export default function BehaviorReportCard({
       if (!report) {
         report = localBehaviorReport(params, previous);
         if (!assistantEnabled && params.recordDays >= BEHAVIOR_MIN_RECORDS) {
-          setMessage('No autorizaste el asistente de IA, así que Cyclia armó tu patrón sin IA.');
+          setMessage('No autorizaste el asistente de IA, así que Camilapp armó tu patrón sin IA.');
         }
       }
       const entry: BehaviorEntry = { block: latest.index, from: latest.from, to: latest.to, params, report, generatedAt: new Date().toISOString() };
@@ -126,7 +126,7 @@ export default function BehaviorReportCard({
       <span className="flex items-center gap-2 text-xs font-extrabold tracking-wide text-[#3E6466]">TU PATRÓN DEL MES <PlusBadge /></span>
       {!timeline.firstDate && (
         <>
-          <h2 id="patron-mensual" className="m-0 text-[17px] font-extrabold text-[#153E40]">Cyclia estudia tu comportamiento mes a mes</h2>
+          <h2 id="patron-mensual" className="m-0 text-[17px] font-extrabold text-[#153E40]">Camilapp estudia tu comportamiento mes a mes</h2>
           <p className="m-0 text-sm text-[#245456]">Cuando cumplas un mes registrando, la IA te contará qué patrón presentas en tu energía, tu sueño, tu ánimo y tus actividades.</p>
         </>
       )}
@@ -142,7 +142,7 @@ export default function BehaviorReportCard({
       {latest && !latestEntry && (
         <>
           <h2 id="patron-mensual" className="m-0 text-[17px] font-extrabold text-[#153E40]">Ya cumpliste {behaviorMonthLabel(latest.index)} de registros</h2>
-          <p className="m-0 text-sm text-[#245456]">Cyclia estudió tus registros del {formatFriendlyDate(latest.from).toLocaleLowerCase('es')} al {formatFriendlyDate(latest.to).toLocaleLowerCase('es')} y tiene listo el patrón que presentas.</p>
+          <p className="m-0 text-sm text-[#245456]">Camilapp estudió tus registros del {formatFriendlyDate(latest.from).toLocaleLowerCase('es')} al {formatFriendlyDate(latest.to).toLocaleLowerCase('es')} y tiene listo el patrón que presentas.</p>
           <RecordCoverageNote logs={logs} today={today} />
           <button
             type="button"

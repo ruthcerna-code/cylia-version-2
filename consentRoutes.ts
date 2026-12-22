@@ -136,7 +136,7 @@ export function registerConsentRoutes(app: Express) {
       };
       const stamp = generatedAt.slice(0, 10);
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Content-Disposition', `attachment; filename="cyclia-datos-${stamp}.json"`);
+      res.setHeader('Content-Disposition', `attachment; filename="camilapp-datos-${stamp}.json"`);
       res.setHeader('Cache-Control', 'no-store');
       res.send(JSON.stringify(file, null, 2));
     } catch (error) {

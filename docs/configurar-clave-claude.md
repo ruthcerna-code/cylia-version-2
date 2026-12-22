@@ -1,6 +1,6 @@
-# Configurar la clave de Claude (Anthropic) en Cyclia
+# Configurar la clave de Claude (Anthropic) en Camilapp
 
-Guardado el 17-11-2026. Cyclia usa **Claude Haiku 5.5** para el análisis del día, el chat, la propuesta de duración y Cyclia te asiste. Para que respondan, el servidor necesita la variable `ANTHROPIC_API_KEY`.
+Guardado el 17-11-2026. Camilapp usa **Claude Haiku 5.5** para el análisis del día, el chat, la propuesta de duración y Camilapp te asiste. Para que respondan, el servidor necesita la variable `ANTHROPIC_API_KEY`.
 
 > No compartas la clave por chat, correo ni capturas de pantalla. Solo va en el archivo `.env` y en Vercel. Git ignora el `.env`, así que la clave no va a quedar en un commit.
 
@@ -32,8 +32,8 @@ Guardado el 17-11-2026. Cyclia usa **Claude Haiku 5.5** para el análisis del d�
 2. Entra en http://localhost:3002 (o el puerto que indique el servidor). Vas a ver de nuevo la pantalla de consentimiento, porque el texto cambió a "Anthropic (Claude)". Acepta la autorización del asistente si quieres probar la IA.
 3. Prueba:
    - **Análisis del día:** guarda un registro y pide el análisis.
-   - **Chat Cyclia IA:** haz una pregunta sobre tu ciclo.
-   - **Cyclia te asiste:** en Organiza tu día, describe una actividad. Si aparece "La clave de la IA del servidor no es válida", revisa el paso 2.
+   - **Chat Camilapp IA:** haz una pregunta sobre tu ciclo.
+   - **Camilapp te asiste:** en Organiza tu día, describe una actividad. Si aparece "La clave de la IA del servidor no es válida", revisa el paso 2.
 
 ## Parte 4 · Producción (cuando vayas a publicar)
 

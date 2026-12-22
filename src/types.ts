@@ -138,7 +138,7 @@ export interface ScheduledActivity {
   completedAt: string | null;
   /** cyclia: accepted a proposal. manual: she chose the minutes. */
   durationSource: 'cyclia' | 'manual' | null;
-  /** Conversation with "Cyclia te asiste" that defined this activity, oldest first. */
+  /** Conversation with "Camilapp te asiste" that defined this activity, oldest first. */
   assistChat?: AssistChatTurn[];
   /** Color she chose for the activity, shown as a side stripe. */
   color?: ActivityColor | null;

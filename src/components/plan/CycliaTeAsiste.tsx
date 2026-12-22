@@ -127,7 +127,7 @@ function Bubble({ turn }: { turn: Pick<AssistChatTurn, 'role' | 'text'> }) {
       <p
         className={`m-0 max-w-[85%] whitespace-pre-wrap rounded-[20px] px-4 py-3 text-base leading-relaxed ${mine ? 'rounded-br-md bg-[#C5EBEB] text-[#153E40]' : 'rounded-bl-md bg-[#FFF8EE] text-[#153E40]'}`}
       >
-        {!mine && <span className="mb-1 block text-xs font-extrabold tracking-wide text-[#069494]">CYCLIA</span>}
+        {!mine && <span className="mb-1 block text-xs font-extrabold tracking-wide text-[#069494]">CAMILAPP</span>}
         {turn.text}
       </p>
     </div>
@@ -163,7 +163,7 @@ export function AssistConversation({ turns }: { turns: AssistChatTurn[] }) {
   return (
     <details className="rounded-[20px] bg-white/60 px-3 py-2">
       <summary className="flex min-h-11 cursor-pointer items-center text-sm font-extrabold text-[#069494]">
-        Conversación con Cyclia ({turns.length} {turns.length === 1 ? 'mensaje' : 'mensajes'})
+        Conversación con Camilapp ({turns.length} {turns.length === 1 ? 'mensaje' : 'mensajes'})
       </summary>
       <div className="mt-2 flex flex-col gap-2 pb-2">
         {turns.map((turn, index) => <Bubble key={`${turn.at}-${index}`} turn={turn} />)}
@@ -369,7 +369,7 @@ export default function CycliaTeAsiste({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.analysis) {
-        throw new Error(typeof data.error === 'string' ? data.error : 'Cyclia no pudo analizar la actividad esta vez. Puedes intentarlo de nuevo.');
+        throw new Error(typeof data.error === 'string' ? data.error : 'Camilapp no pudo analizar la actividad esta vez. Puedes intentarlo de nuevo.');
       }
       const analysis = data.analysis as AssistAnalysis;
       const at = new Date().toISOString();
@@ -407,7 +407,7 @@ export default function CycliaTeAsiste({
       // Her message goes back to the box so she can send it again.
       setState((current) => ({ ...current, chat: current.chat.filter((item) => item !== turn) }));
       setInput(text);
-      setError(reason instanceof Error ? reason.message : 'Cyclia no pudo analizar la actividad esta vez. Puedes intentarlo de nuevo.');
+      setError(reason instanceof Error ? reason.message : 'Camilapp no pudo analizar la actividad esta vez. Puedes intentarlo de nuevo.');
     } finally {
       setSending(false);
     }
@@ -473,7 +473,7 @@ export default function CycliaTeAsiste({
 
   return (
     <Panel
-      title="Cyclia te asiste"
+      title="Camilapp te asiste"
       onClose={onClose}
       headerAction={state.chat.length > 0 && !saved ? (
         <button type="button" onClick={startOver} className="flex h-11 cursor-pointer items-center px-2 text-sm font-bold text-[#245456]">Empezar de nuevo</button>
@@ -483,7 +483,7 @@ export default function CycliaTeAsiste({
         <div className="flex flex-col gap-3">
           <p className="m-0 rounded-[20px] bg-[#FFF8EE] px-4 py-4 text-base font-extrabold text-[#153E40]" role="status">Tu actividad quedó guardada en tu día</p>
           <p className="m-0 text-sm leading-relaxed text-[#153E40]">{saved.title} · {formatFriendlyDate(saved.date)} · {saved.startTime}–{saved.endTime}</p>
-          <p className="m-0 text-sm text-[#245456]">La conversación con Cyclia quedó guardada junto a la actividad. La puedes ver al revisarla.</p>
+          <p className="m-0 text-sm text-[#245456]">La conversación con Camilapp quedó guardada junto a la actividad. La puedes ver al revisarla.</p>
           <button type="button" onClick={() => onShow(saved, 'calendar')} className="btn-fucsia flex h-12 cursor-pointer items-center justify-center rounded-full text-[15px] font-extrabold">Ver en mi día</button>
           <button type="button" onClick={() => onShow(saved, 'edit')} className="btn-emeraude flex h-12 cursor-pointer items-center justify-center rounded-full text-[15px] font-extrabold">Revisar o editar</button>
           <button type="button" onClick={startOver} className="flex h-11 cursor-pointer items-center justify-center text-sm font-extrabold text-[#069494]">Planificar otra actividad</button>
@@ -495,7 +495,7 @@ export default function CycliaTeAsiste({
             {state.chat.map((turn, index) => <Bubble key={`${turn.at}-${index}`} turn={turn} />)}
             {sending && (
               <div className="flex justify-start">
-                <p className="m-0 rounded-[20px] rounded-bl-md bg-[#FFF8EE] px-4 py-3 text-[15px] text-[#245456]" role="status">Cyclia está pensando…</p>
+                <p className="m-0 rounded-[20px] rounded-bl-md bg-[#FFF8EE] px-4 py-3 text-[15px] text-[#245456]" role="status">Camilapp está pensando…</p>
               </div>
             )}
           </div>
@@ -503,7 +503,7 @@ export default function CycliaTeAsiste({
           {state.result && (
             <section aria-labelledby="asiste-actividad" className="flex flex-col gap-3 rounded-[24px] bg-[#FFF8EE] p-4">
               <h3 id="asiste-actividad" className="m-0 text-xs font-extrabold tracking-wide text-[#069494]">ACTIVIDAD PROPUESTA</h3>
-              {state.localEstimate && <p className="m-0 rounded-2xl bg-[#FFF6CF] px-3 py-3 text-sm font-semibold leading-relaxed text-[#153E40]" role="status">La IA no está disponible, así que Cyclia armó la actividad con tu texto. Revísala antes de guardar.</p>}
+              {state.localEstimate && <p className="m-0 rounded-2xl bg-[#FFF6CF] px-3 py-3 text-sm font-semibold leading-relaxed text-[#153E40]" role="status">La IA no está disponible, así que Camilapp armó la actividad con tu texto. Revísala antes de guardar.</p>}
               <label className="flex flex-col gap-1.5 text-sm font-extrabold text-[#153E40]">
                 Nombre
                 <input value={state.name} onChange={(event) => patch({ name: event.target.value })} className={FIELD} />
@@ -566,7 +566,7 @@ export default function CycliaTeAsiste({
             className="flex items-end gap-2"
             onSubmit={(event) => { event.preventDefault(); void send(); }}
           >
-            <label className="sr-only" htmlFor="asiste-mensaje">Mensaje para Cyclia</label>
+            <label className="sr-only" htmlFor="asiste-mensaje">Mensaje para Camilapp</label>
             <textarea
               id="asiste-mensaje"
               value={input}

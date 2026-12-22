@@ -125,7 +125,7 @@ export default function DesignHome({
   return (
     <div className="flex flex-col">
       <header className="relative overflow-hidden rounded-[20px] bg-[#FFF8EE] px-6 py-6 text-[#153E40]">
-        <span className="relative font-serif text-sm tracking-[0.14em] text-[#069494]">CYCLIA</span>
+        <span className="relative font-serif text-sm tracking-[0.14em] text-[#069494]">CAMILAPP</span>
         <h1 className="relative mt-2 text-[36px] font-normal leading-[1.1]">Hola, {name}</h1>
         <p className="relative text-base text-[#3E6466]">{dateLabel}</p>
       </header>
@@ -157,7 +157,7 @@ export default function DesignHome({
       <section className="flex flex-col gap-3 px-[18px] py-5">
         {offerPerimenopause && (
           <section className="rounded-[20px] bg-[#FFF8EE] p-4">
-            <p className="m-0 text-sm font-semibold leading-relaxed text-[#153E40]">Tus ciclos están variando. Desde los 40 es esperable. ¿Quieres que Cyclia siga tu registro diario en vez del calendario?</p>
+            <p className="m-0 text-sm font-semibold leading-relaxed text-[#153E40]">Tus ciclos están variando. Desde los 40 es esperable. ¿Quieres que Camilapp siga tu registro diario en vez del calendario?</p>
             <button type="button" onClick={onActivatePerimenopause} className="mt-3 flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-[#FF8243] text-[15px] font-extrabold text-[#153E40]">Activar</button>
             <button type="button" onClick={onDeclinePerimenopause} className="mt-1 flex h-11 w-full cursor-pointer items-center justify-center text-sm font-extrabold text-[#069494]">Ahora no</button>
           </section>
@@ -187,7 +187,7 @@ export default function DesignHome({
         </button>
         <button type="button" onClick={onChat} className="flex items-center gap-3 rounded-[20px] bg-[#FF8243] p-4 text-left text-[#153E40]">
           <span className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#FFF8EE] text-xl text-[#069494]">💬</span>
-          <span><strong className="block text-base">Pregúntale a Cyclia</strong><span className="text-[13px]">Energía, rutina, alimentación</span></span>
+          <span><strong className="block text-base">Pregúntale a Camilapp</strong><span className="text-[13px]">Energía, rutina, alimentación</span></span>
         </button>
         <div className="grid grid-cols-2 gap-3">
           <button type="button" onClick={onMood} className="rounded-[20px] bg-[#FFF8EE] p-4 text-left">

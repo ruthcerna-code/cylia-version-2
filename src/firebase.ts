@@ -479,7 +479,7 @@ function readAlerts(value: unknown): AlertKey[] | undefined {
   return [...new Set(value.filter((item): item is AlertKey => (ALERT_KEYS as readonly string[]).includes(String(item))))];
 }
 
-/** Conversation with Cyclia te asiste: at most 40 turns of up to 800 characters. */
+/** Conversation with Camilapp te asiste: at most 40 turns of up to 800 characters. */
 function readAssistChat(value: unknown): AssistChatTurn[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const turns = value.flatMap((item) => {
@@ -543,7 +543,7 @@ export function activitiesStoredOnThisDevice(): boolean {
   return false;
 }
 
-/** Monthly behavior parameters and the pattern Cyclia wrote from them. */
+/** Monthly behavior parameters and the pattern Camilapp wrote from them. */
 export interface BehaviorEntry {
   block: number;
   from: string;

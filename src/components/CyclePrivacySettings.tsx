@@ -120,11 +120,11 @@ export default function CyclePrivacySettings({
   };
 
   const delivery = permission === 'denied'
-    ? 'El navegador tiene los avisos bloqueados. Cyclia tampoco los programa todavía: esa integración está pendiente.'
+    ? 'El navegador tiene los avisos bloqueados. Camilapp tampoco los programa todavía: esa integración está pendiente.'
     : permission === 'granted'
-      ? 'El navegador permite avisos, pero Cyclia todavía no los programa. La integración está pendiente y no se envía ninguno.'
+      ? 'El navegador permite avisos, pero Camilapp todavía no los programa. La integración está pendiente y no se envía ninguno.'
       : permission === 'default'
-        ? 'Si activas la opción, el navegador puede pedir permiso. Cyclia todavía no programa avisos.'
+        ? 'Si activas la opción, el navegador puede pedir permiso. Camilapp todavía no programa avisos.'
         : 'Este navegador no ofrece avisos. La preferencia se puede guardar, pero no hay envío.';
 
   const fieldClass = 'h-12 rounded-xl border-[1.5px] border-[#E7D3C6] bg-[#F8F9FE] px-3 text-base font-semibold text-[#153E40] outline-none';
@@ -156,7 +156,7 @@ export default function CyclePrivacySettings({
         <fieldset className="mt-4 rounded-2xl bg-[#F8F9FE] p-3">
           <legend className="px-1 text-[13px] font-extrabold text-[#153E40]">Origen del valor</legend>
           <p className="m-0 text-[12px] font-semibold leading-snug text-[#3E6466]">
-            En uso: referencia manual de {profile.cycleLength} y {profile.periodLength} días. Cyclia guarda un solo inicio de referencia, así que todavía no hay un promedio calculado a partir de varios ciclos.
+            En uso: referencia manual de {profile.cycleLength} y {profile.periodLength} días. Camilapp guarda un solo inicio de referencia, así que todavía no hay un promedio calculado a partir de varios ciclos.
           </p>
           <label className="mt-3 flex items-start gap-2 text-sm font-bold text-[#153E40]">
             <input type="radio" name="length-source" checked={lengthSource === 'manual'} onChange={() => { setLengthSource('manual'); setStatus('idle'); }} />

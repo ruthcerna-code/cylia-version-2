@@ -60,7 +60,7 @@ service cloud.firestore {
         && request.resource.data.name.size() >= 2
         && request.resource.data.name.size() <= 80
         && request.resource.data.age is int
-        // Cyclia es para mayores de 18 años, igual que validateBirthDate en la app.
+        // Camilapp es para mayores de 18 años, igual que validateBirthDate en la app.
         && request.resource.data.age >= 18
         && request.resource.data.age <= 100
         && isDate(request.resource.data.birthDate)
@@ -190,7 +190,7 @@ service cloud.firestore {
         allow delete: if isOwner(uid);
       }
 
-      // «Tu patrón del mes»: parámetros de comportamiento de cada mes y el patrón que escribió Cyclia (mes-1, mes-2, ...).
+      // «Tu patrón del mes»: parámetros de comportamiento de cada mes y el patrón que escribió Camilapp (mes-1, mes-2, ...).
       match /behavior/{id} {
         allow read: if isOwner(uid);
         allow create, update: if isOwner(uid)

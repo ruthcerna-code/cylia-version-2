@@ -164,7 +164,7 @@ export default function App() {
   const [notificationMsg, setNotificationMsg] = useState('');
   const [appTab, setAppTab] = useState<'inicio' | 'calendario' | 'registro' | 'chat' | 'humor' | 'perfil' | 'foco' | 'conocimiento' | 'bienestar'>('foco');
   const requestPlus = usePlusNotice();
-  // Chat Cyclia IA is a Plus feature: opening it shows the paid-option notice once.
+  // Chat Camilapp IA is a Plus feature: opening it shows the paid-option notice once.
   useEffect(() => {
     if (appTab === 'chat') void requestPlus('chat_ia');
   }, [appTab, requestPlus]);
@@ -436,7 +436,7 @@ export default function App() {
     const welcomeMsg: ChatMessage = {
       id: crypto.randomUUID(),
       role: 'assistant',
-      content: `🌸 ¡Hola ${newProfile.name}! He registrado con éxito tu perfil en Cyclia.\n\nHe calculado tu ciclo biológico basándome en tu última fecha menstrual (${newProfile.lastPeriodDate}).\n\nTu calendario ya está actualizado con tus fases. ¿En qué puedo ayudarte hoy?`,
+      content: `🌸 ¡Hola ${newProfile.name}! He registrado con éxito tu perfil en Camilapp.\n\nHe calculado tu ciclo biológico basándome en tu última fecha menstrual (${newProfile.lastPeriodDate}).\n\nTu calendario ya está actualizado con tus fases. ¿En qué puedo ayudarte hoy?`,
       timestamp: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
       createdAt: Date.now(),
     };
@@ -581,7 +581,7 @@ export default function App() {
         throw new Error('No se pudo guardar el análisis en Firebase.');
       }
     } catch (err: any) {
-      setAnalysisError(err.message || "Error al conectar con la IA de Cyclia.");
+      setAnalysisError(err.message || "Error al conectar con la IA de Camilapp.");
     } finally {
       setIsAnalyzing(false);
     }
@@ -601,7 +601,7 @@ export default function App() {
 
   const handleClearHistory = async () => {
     if (!user) return;
-    if (!confirm("¿Estás segura de que deseas limpiar la conversación actual con Cyclia?")) return;
+    if (!confirm("¿Estás segura de que deseas limpiar la conversación actual con Camilapp?")) return;
     try {
       await deleteMessages(user.id);
       localStorage.removeItem(`cyclia_chat_${user.id}`);
@@ -784,7 +784,7 @@ export default function App() {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center bg-transparent p-6 text-center text-[#153E40]">
         <Cira size={80} />
-        <h2 className="m-0 mt-3 text-[36px] font-normal leading-[1.1]">Cyclia</h2>
+        <h2 className="m-0 mt-3 text-[36px] font-normal leading-[1.1]">Camilapp</h2>
         <p className="mt-3 text-base">Preparando tu espacio</p>
         <button type="button" onClick={() => { void leaveForAccountLogin(); }} className="mt-6 cursor-pointer text-sm font-semibold text-[#069494]">Entrar con otra cuenta</button>
       </div>
@@ -839,7 +839,7 @@ export default function App() {
       return (
         <WelcomeScreen
           subtitle="Conoce tu cuerpo. Enfrenta el día a tu ritmo."
-          body="Cyclia te ayuda a reconocer tu ciclo, tu energía y cómo te sientes, para que los retos de cada día se ajusten a lo que tu cuerpo necesita hoy."
+          body="Camilapp te ayuda a reconocer tu ciclo, tu energía y cómo te sientes, para que los retos de cada día se ajusten a lo que tu cuerpo necesita hoy."
           primaryLabel="Comencemos"
           onPrimary={() => setWelcomeDone(true)}
         />
@@ -1112,7 +1112,7 @@ export default function App() {
           <div className={appTab === 'conocimiento' && !cycleSheet ? 'flex flex-col gap-3' : 'hidden'}>
             <header className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="m-0 text-sm font-semibold text-[#153E40]">Cyclia</p>
+                <p className="m-0 text-sm font-semibold text-[#153E40]">Camilapp</p>
                 <h1 className="m-0 text-[36px] font-normal leading-[1.1] text-[#153E40]">Mi ciclo</h1>
                 <p className="m-0 mt-1 max-w-[32ch] text-base leading-snug text-[#153E40]">Sigue tu ciclo, registra tu periodo y descubre tus patrones.</p>
               </div>
@@ -1420,7 +1420,7 @@ export default function App() {
         {/* Column 3: Collapsible Chat Panel Sidebar */}
         {appTab === 'chat' && chatHistoryOpen && (
           <div className="flex flex-col gap-3 pt-2">
-            <button type="button" onClick={() => setChatHistoryOpen(false)} className="w-fit cursor-pointer text-[15px] font-extrabold text-[#069494]">← Cyclia IA</button>
+            <button type="button" onClick={() => setChatHistoryOpen(false)} className="w-fit cursor-pointer text-[15px] font-extrabold text-[#069494]">← Camilapp IA</button>
             <h1 className="m-0 text-[26px] font-extrabold">Tus conversaciones</h1>
             <button type="button" onClick={() => setChatHistoryOpen(false)} className="flex h-[50px] cursor-pointer items-center justify-center rounded-full bg-[#FF8243] text-[15px] font-extrabold text-[#153E40]">Nueva conversación</button>
             {chatHistory.length === 0 && <p className="rounded-[18px] bg-[#FFF8EE] p-4 text-sm">Todavía no hay conversaciones.</p>}
@@ -1536,7 +1536,7 @@ export default function App() {
                 showNotice(error instanceof Error ? error.message : 'No pudimos preparar tu archivo.');
               });
             }}
-            onDelete={() => { if (confirm('¿Eliminar los datos de esta cuenta? Se borran de tu cuenta en Cyclia, no solo de este teléfono. Tu historial de consentimientos se conserva como respaldo legal.')) handleResetAppData(); }}
+            onDelete={() => { if (confirm('¿Eliminar los datos de esta cuenta? Se borran de tu cuenta en Camilapp, no solo de este teléfono. Tu historial de consentimientos se conserva como respaldo legal.')) handleResetAppData(); }}
           />
         )}
         {appTab === 'perfil' && !profileSheet && (
@@ -1633,7 +1633,7 @@ export default function App() {
             <div className="bg-[#FFF8EE] px-5 pb-6 pt-10 text-[#153E40]">
               <div>
                 <button ref={analysisCloseRef} type="button" onClick={() => setIsAnalysisOpen(false)} className="cursor-pointer text-base font-semibold text-[#069494]">← Registro</button>
-                <p className="mt-2 text-xs font-extrabold tracking-widest text-[#FFC0CB]">ANÁLISIS DE CYCLIA</p>
+                <p className="mt-2 text-xs font-extrabold tracking-widest text-[#FFC0CB]">ANÁLISIS DE CAMILAPP</p>
                 <h3 id="analysis-title" className="m-0 text-2xl font-normal leading-[1.2]">{formatFriendlyDate(selectedDateStr)}</h3>
               </div>
             </div>
@@ -1644,7 +1644,7 @@ export default function App() {
               {isAnalyzing ? (
                 <div className="rounded-[20px] bg-[#FFF8EE] py-8 text-center">
                   <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#FFF1E8] border-t-[#069494]"></div>
-                  <p className="mt-3 text-sm font-extrabold text-[#153E40]">Cyclia está leyendo tu registro.</p>
+                  <p className="mt-3 text-sm font-extrabold text-[#153E40]">Camilapp está leyendo tu registro.</p>
                 </div>
               ) : analysisError ? (
                 <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm">

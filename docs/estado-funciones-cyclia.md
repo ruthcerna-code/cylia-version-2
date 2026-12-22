@@ -1,6 +1,6 @@
-# Estado real de las funciones de Cyclia
+# Estado real de las funciones de Camilapp
 
-Revisión del código el 17-11-2026, contrastada con la tabla «Funcionalidades de CYCLIA» (plan, estado y etapa).
+Revisión del código el 17-11-2026, contrastada con la tabla «Funcionalidades de CAMILAPP» (plan, estado y etapa).
 
 La columna **En la tabla** es lo que dice la hoja. La columna **En el código** es lo que hace la app que se ve. «Funciona» significa que el comportamiento descrito está en una pantalla que se abre. «Parcial» significa que hay una parte, pero no cumple lo que dice la fila. «No está» significa que no hay pantalla ni flujo que lo haga.
 
@@ -37,9 +37,9 @@ No existe cobro ni restricción de plan. Las funciones Plus se pueden usar en cu
 |---|---|---|---|
 | Hoy es un día difícil | Pendiente | **Funciona** | Botón en Organiza tu día. `replanDifficultDay` propone qué se mantiene, qué se acorta y qué puede esperar, con fecha. No guarda nada hasta aprobar, y se puede deshacer durante el día. No usa IA. La tabla todavía la marca pendiente. |
 | Tu patrón propio | Pendiente | **Funciona** | Tarjeta en Ciclo. Mira los últimos 90 días. Pide al menos 14 días y 10 registros con energía. Compara sueño y ciclo con la energía. Si no alcanza, dice que todavía no hay patrón. No usa IA. La tabla todavía la marca pendiente. |
-| Cyclia te asiste | Implementado | **Funciona, con condición** | Conversación que parte la actividad en pasos y estima esfuerzo y duración (`/api/assist-activity`). Exige sesión y autorización del asistente. Sin clave de Claude responde una estimación local, no la IA. |
+| Camilapp te asiste | Implementado | **Funciona, con condición** | Conversación que parte la actividad en pasos y estima esfuerzo y duración (`/api/assist-activity`). Exige sesión y autorización del asistente. Sin clave de Claude responde una estimación local, no la IA. |
 | Análisis del día con IA | Implementado | **Funciona, con condición** | Al guardar el registro se puede pedir el comentario (`/api/analyze`). Exige sesión y autorización. Sin clave responde que falta configurarla. |
-| Chat Cyclia IA | Implementado | **Funciona, con condición** | `ChatPanel.tsx` y `/api/chat`. El prompt prohíbe diagnosticar y recetar. El historial se guarda en la cuenta. Misma condición de clave y autorización. |
+| Chat Camilapp IA | Implementado | **Funciona, con condición** | `ChatPanel.tsx` y `/api/chat`. El prompt prohíbe diagnosticar y recetar. El historial se guarda en la cuenta. Misma condición de clave y autorización. |
 
 ## Build y futuro
 
@@ -57,7 +57,7 @@ No existe cobro ni restricción de plan. Las funciones Plus se pueden usar en cu
 
 ## Fuera de la tabla, y sí está
 
-**Tu patrón del mes** (`BehaviorReportCard`, `/api/behavior-pattern`). Al cumplir un mes de registros, la IA escribe energía, sueño, ánimo y actividades. Sin clave, Cyclia arma el texto con las mismas cifras. No aparece en la hoja.
+**Tu patrón del mes** (`BehaviorReportCard`, `/api/behavior-pattern`). Al cumplir un mes de registros, la IA escribe energía, sueño, ánimo y actividades. Sin clave, Camilapp arma el texto con las mismas cifras. No aparece en la hoja.
 
 ## Qué cambiar en la tabla
 

@@ -1,6 +1,6 @@
 /*
  * cyclia-runtime.js
- * Motor mínimo para ver las pantallas de diseño de CYCLIA como HTML independiente.
+ * Motor mínimo para ver las pantallas de diseño de CAMILAPP como HTML independiente.
  * Interpreta la plantilla <x-dc> de cada pantalla: huecos {{ ruta }}, <sc-for>, <sc-if>,
  * eventos onClick="{{ funcion }}" y la clase Component (renderVals / setState).
  * Sin dependencias: basta con abrir el .html en un navegador.

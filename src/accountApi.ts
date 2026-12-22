@@ -15,7 +15,7 @@ function normalizeEmail(value: string): string {
 
 function assertEmail(email: string) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120) {
-    throw new Error('Ingresa tu correo. La cuenta de Cyclia es tu correo.');
+    throw new Error('Ingresa tu correo. La cuenta de Camilapp es tu correo.');
   }
 }
 

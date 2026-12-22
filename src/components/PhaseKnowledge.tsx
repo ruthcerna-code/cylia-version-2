@@ -205,7 +205,7 @@ export default function PhaseKnowledge({
         })}
       </div>
 
-      <p className="m-0 text-[12px] leading-relaxed text-[#245456]">Cyclia es educativa. No diagnostica ni indica tratamientos.</p>
+      <p className="m-0 text-[12px] leading-relaxed text-[#245456]">Camilapp es educativa. No diagnostica ni indica tratamientos.</p>
     </div>
   );
 }

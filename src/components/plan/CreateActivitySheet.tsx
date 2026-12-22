@@ -15,7 +15,7 @@ import {
 } from '../../plan/proposal';
 import ProposalCard from './ProposalCard';
 
-const PERIOD_NOTICE = 'Registra tu último período para que Cyclia ajuste tus actividades a tu ciclo';
+const PERIOD_NOTICE = 'Registra tu último período para que Camilapp ajuste tus actividades a tu ciclo';
 
 function draftFromProposal(input: {
   title: string;
@@ -138,12 +138,12 @@ export default function CreateActivitySheet({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.proposal) {
-        throw new Error(typeof data.error === 'string' ? data.error : 'Cyclia no pudo armar una propuesta esta vez. Puedes intentarlo de nuevo.');
+        throw new Error(typeof data.error === 'string' ? data.error : 'Camilapp no pudo armar una propuesta esta vez. Puedes intentarlo de nuevo.');
       }
       setProposal(data.proposal as ActivityProposal);
       setTries((current) => (previous == null ? 1 : current + 1));
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Cyclia no pudo armar una propuesta esta vez. Puedes intentarlo de nuevo.');
+      setError(reason instanceof Error ? reason.message : 'Camilapp no pudo armar una propuesta esta vez. Puedes intentarlo de nuevo.');
     } finally {
       setBusy(false);
     }
@@ -218,7 +218,7 @@ export default function CreateActivitySheet({
               Día {view.cycleDay} de {view.averageLength} · {PHASE_LABEL[phase]}
             </p>
           ) : hasPeriod ? (
-            <p className="m-0 rounded-2xl bg-[#FFF8EE] px-3 py-3 text-sm leading-relaxed text-[#245456]">Cyclia no estima una fase para este día. Puedes planificar igual.</p>
+            <p className="m-0 rounded-2xl bg-[#FFF8EE] px-3 py-3 text-sm leading-relaxed text-[#245456]">Camilapp no estima una fase para este día. Puedes planificar igual.</p>
           ) : (
             <p className="m-0 rounded-2xl bg-[#FFF8EE] px-3 py-3 text-sm leading-relaxed text-[#245456]">
               {PERIOD_NOTICE}{' '}
@@ -250,7 +250,7 @@ export default function CreateActivitySheet({
             </fieldset>
           )}
           {!assistantEnabled && (
-            <p className="m-0 text-sm leading-relaxed text-[#245456]">Pedir una propuesta queda en pausa hasta que autorices a Cyclia en Privacidad y datos. Puedes elegir la duración tú.</p>
+            <p className="m-0 text-sm leading-relaxed text-[#245456]">Pedir una propuesta queda en pausa hasta que autorices a Camilapp en Privacidad y datos. Puedes elegir la duración tú.</p>
           )}
           <button
             type="button"
@@ -258,7 +258,7 @@ export default function CreateActivitySheet({
             onClick={() => { void requestProposal(null); }}
             className="flex h-12 cursor-pointer items-center justify-center rounded-full bg-[#FF8243] text-base font-semibold text-[#153E40] disabled:opacity-50"
           >
-            {busy ? 'Cyclia está mirando el día…' : 'Pedir propuesta a Cyclia'}
+            {busy ? 'Camilapp está mirando el día…' : 'Pedir propuesta a Camilapp'}
           </button>
           {error && <p className="m-0 text-sm text-[#245456]" role="alert">{error}</p>}
           {proposal && !manual && (

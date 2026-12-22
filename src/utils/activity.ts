@@ -98,7 +98,7 @@ export function generateActivityForDay(
       {
         title: "Entrenamiento de Resistencia y Core (Pilates Dinámico)",
         description: `${name}, hoy en tu Día ${cycleDay} (Fase Folicular), te recomendamos una sesión de Pilates dinámico enfocada en el fortalecimiento del core, glúteos y espalda. Realiza movimientos fluidos y controlados durante 25 minutos.`,
-        why: "Es una opción de movimiento. Cyclia no mide tus hormonas ni tu fuerza."
+        why: "Es una opción de movimiento. Camilapp no mide tus hormonas ni tu fuerza."
       }
     ];
     const sel = options[index];
@@ -123,7 +123,7 @@ export function generateActivityForDay(
       {
         title: "Entrenamiento de Fuerza Máxima o Levantamiento de Peso Controlado",
         description: `${name}, en este día ${cycleDay} de tu ciclo (Fase de Ovulación), te sugerimos un entrenamiento de fuerza con pesas o mancuernas para retar tus músculos de manera segura. Realiza levantamientos lentos y controlados de tus grupos musculares mayores.`,
-        why: "Una carga moderada es una opción si te sientes con fuerza. Cyclia no mide testosterona ni fuerza muscular."
+        why: "Una carga moderada es una opción si te sientes con fuerza. Camilapp no mide testosterona ni fuerza muscular."
       }
     ];
     const sel = options[index];

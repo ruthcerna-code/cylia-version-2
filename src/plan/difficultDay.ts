@@ -8,7 +8,7 @@ export const SHORTEN_SHARE = 0.6;
 export const SHORTEN_MIN_MINUTES = 15;
 /** Activities this short stay as they are. */
 export const KEEP_UP_TO_MINUTES = 20;
-/** How far ahead Cyclia looks for a new date when there is no deadline. */
+/** How far ahead Camilapp looks for a new date when there is no deadline. */
 export const DEFER_LOOKAHEAD_DAYS = 7;
 
 export type ReplanGroup = 'mantener' | 'acortar' | 'esperar';
