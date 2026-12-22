@@ -192,9 +192,9 @@ describe('Validación del perfil (src/utils/profileFields.ts)', () => {
     expect(f.validateName('A')).toMatch(/al menos 2/);
     expect(f.validateName('Ana2')).toMatch(/solo acepta letras/);
     expect(f.validateBirthDate('2030-01-01')).toMatch(/no puede ser futura/);
-    expect(f.validateBirthDate('2010-01-01')).toBe('Cyclia es para mayores de 18 años.');
+    expect(f.validateBirthDate('2010-01-01')).toBe('Camilapp es para mayores de 18 años.');
     expect(f.validateBirthDate('2008-11-17')).toBeNull();
-    expect(f.validateBirthDate('2008-11-18')).toBe('Cyclia es para mayores de 18 años.');
+    expect(f.validateBirthDate('2008-11-18')).toBe('Camilapp es para mayores de 18 años.');
     expect(f.validateBirthDate('2026-02-30')).toMatch(/no es válida/);
   });
 

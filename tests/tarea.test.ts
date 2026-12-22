@@ -55,7 +55,7 @@ describe('Bandeja de entrada: tareas (src/plan/task.ts)', () => {
     expect(taskStatus(night, at('2026-11-18', '23:30'))).toBe('en_curso');
   });
 
-  it('usa los pasos de Cyclia como subtareas cuando no hay subtareas propias', () => {
+  it('usa los pasos de Camilapp como subtareas cuando no hay subtareas propias', () => {
     const withSteps = makeActivity({ id: 's', title: 'Correo', date: '2026-11-18', steps: [{ action: 'Abrir el correo', minutes: 5, doneWhen: '' }, { action: 'Responder', minutes: 10, doneWhen: '' }] });
     expect(subtasksOf(withSteps).map((item) => item.title)).toEqual(['Abrir el correo', 'Responder']);
     expect(subtaskProgress(withSteps)).toEqual({ done: 0, total: 2 });

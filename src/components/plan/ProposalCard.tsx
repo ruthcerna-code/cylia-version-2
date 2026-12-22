@@ -31,8 +31,8 @@ export default function ProposalCard({
 }) {
   const end = endClock(start, proposal.duracion_min);
   return (
-    <section className="flex flex-col gap-3 rounded-[20px] bg-[#F8F9FE] p-4" aria-live="polite" aria-label="Propuesta de Cyclia">
-      <p className="m-0 text-[12px] font-extrabold tracking-wide text-[#069494]">PROPUESTA DE CYCLIA</p>
+    <section className="flex flex-col gap-3 rounded-[20px] bg-[#F8F9FE] p-4" aria-live="polite" aria-label="Propuesta de Camilapp">
+      <p className="m-0 text-[12px] font-extrabold tracking-wide text-[#069494]">PROPUESTA DE CAMILAPP</p>
       <p className="m-0 text-[20px] font-extrabold text-[#153E40]">{durationLabel(proposal.duracion_min)}</p>
       <p className="m-0 text-sm font-bold text-[#153E40]">{start}–{end}</p>
       <p className="m-0 text-sm leading-relaxed text-[#245456]">{proposal.motivo}</p>

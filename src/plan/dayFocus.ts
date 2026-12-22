@@ -3,7 +3,7 @@ import { clockMinutes, type EnergyBand } from './proposal';
 
 /** The day ends here for the free-time count. The profile has no schedule yet. */
 export const DAY_END = '21:00';
-/** Free time Cyclia keeps unplanned so the day has room for the unexpected. */
+/** Free time Camilapp keeps unplanned so the day has room for the unexpected. */
 export const FOCUS_BUFFER_MINUTES = 30;
 /** At most this many activities go into the focus. */
 export const FOCUS_MAX = 3;

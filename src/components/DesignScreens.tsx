@@ -98,7 +98,7 @@ export function ActivityScreen({
           <h2 className="m-0 text-[15px] font-extrabold">Productividad sugerida para hoy</h2>
           <p className="mb-0 mt-1.5 text-sm">Usa la energía de esta fase para lo que más te cueste empezar.</p>
         </section>
-        <button type="button" onClick={onAsk} className="flex h-[50px] cursor-pointer items-center justify-center rounded-full bg-[#FF8243] text-[15px] font-extrabold text-[#153E40]">Pedir otra opción a Cyclia</button>
+        <button type="button" onClick={onAsk} className="flex h-[50px] cursor-pointer items-center justify-center rounded-full bg-[#FF8243] text-[15px] font-extrabold text-[#153E40]">Pedir otra opción a Camilapp</button>
       </div>
     </div>
   );
@@ -139,7 +139,7 @@ export function CycleDataScreen({
     <div className="flex flex-col gap-3 pt-2">
       <button type="button" onClick={onBack} className="w-fit cursor-pointer text-[15px] font-extrabold text-[#069494]">← Perfil</button>
       <h1 className="m-0 text-[26px] font-extrabold">Datos del ciclo y salud</h1>
-      <p className="m-0 text-sm text-[#3E6466]">Con esto Cyclia calcula tu fase y personaliza sus recomendaciones.</p>
+      <p className="m-0 text-sm text-[#3E6466]">Con esto Camilapp calcula tu fase y personaliza sus recomendaciones.</p>
       <section className="flex flex-col gap-3 rounded-[20px] bg-[#FFF8EE] p-4">
         <label className="flex flex-col gap-1.5 text-[13px] font-extrabold">Nombre<input className={field} value={name} onChange={(event) => setName(event.target.value)} /></label>
         <label className="flex flex-col gap-1.5 text-[13px] font-extrabold">Inicio del último periodo<input className={field} type="date" value={lastPeriodDate} onChange={(event) => setLastPeriodDate(event.target.value)} /></label>
@@ -199,7 +199,7 @@ export function GoalsScreen({ saved, onBack, onSave }: { saved: string[]; onBack
       <button type="button" onClick={onBack} className="w-fit cursor-pointer text-[15px] font-extrabold text-[#069494]">← Perfil</button>
       <span className="text-xs font-extrabold tracking-wider text-[#3E6466]">OBJETIVOS</span>
       <h1 className="m-0 font-serif text-[34px] font-normal text-[#069494]">Elige tu foco</h1>
-      <p className="m-0 text-sm text-[#3E6466]">Cyclia ajusta sus consejos a lo que más te importa. Puedes elegir más de uno.</p>
+      <p className="m-0 text-sm text-[#3E6466]">Camilapp ajusta sus consejos a lo que más te importa. Puedes elegir más de uno.</p>
       {GOAL_OPTIONS.map((goal) => {
         const on = selected.includes(goal.id);
         return (
@@ -222,8 +222,8 @@ export function PrivacyClauses() {
       <ul className="mb-0 mt-2 list-disc space-y-1.5 pl-4">
         <li>El borrador de privacidad describe los datos, las finalidades y lo que todavía está pendiente de revisión.</li>
         <li>Las filas de tu cuenta se leen con tu sesión. Eso no significa que ningún proveedor pueda acceder a la infraestructura.</li>
-        <li>El asistente depende de una autorización aparte. Las actividades se guardan en Cyclia.</li>
-        <li>Cyclia es educativa y no reemplaza a un profesional de salud.</li>
+        <li>El asistente depende de una autorización aparte. Las actividades se guardan en Camilapp.</li>
+        <li>Camilapp es educativa y no reemplaza a un profesional de salud.</li>
         <li>Desde Privacidad y datos puedes consultar decisiones, retirar autorizaciones y enviar solicitudes. Enviar una solicitud no borra la cuenta.</li>
       </ul>
     </section>

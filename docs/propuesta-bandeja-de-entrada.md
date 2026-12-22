@@ -3,7 +3,7 @@
 Fecha: 18-11-2026 · Rama base: `agenda-actividades` (encima de `develop` + limpieza + Agenda).
 Estado: **propuesta, sin código**. Requiere aprobación antes de los cambios estructurales.
 
-> **Imágenes de referencia:** de las cinco imágenes que menciona el prompt, solo se recibió la de la Bandeja de entrada (la de «Sacar al perro» y «Generar documentación de la aplicación»). Las imágenes 2, 3 y 4 (Nueva tarea y Editar tarea) y la 5 (pantalla de Cyclia) no llegaron. Esta propuesta usa la descripción escrita del prompt y la identidad visual actual del código. Conviene adjuntar las imágenes 2 a 4 antes de diseñar los formularios.
+> **Imágenes de referencia:** de las cinco imágenes que menciona el prompt, solo se recibió la de la Bandeja de entrada (la de «Sacar al perro» y «Generar documentación de la aplicación»). Las imágenes 2, 3 y 4 (Nueva tarea y Editar tarea) y la 5 (pantalla de Camilapp) no llegaron. Esta propuesta usa la descripción escrita del prompt y la identidad visual actual del código. Conviene adjuntar las imágenes 2 a 4 antes de diseñar los formularios.
 
 ---
 
@@ -66,10 +66,10 @@ Las actividades guardan fecha y hora **locales** como texto, más la zona horari
 
 **Motivos:**
 - El prompt pide no crear dos sistemas de actividades contradictorios (sección 10). Hoy ya existe uno completo.
-- Se reutiliza todo lo construido: la semana, la lista, la Agenda, Cyclia te asiste, Hoy es un día difícil, tachar, eliminar y deshacer.
+- Se reutiliza todo lo construido: la semana, la lista, la Agenda, Camilapp te asiste, Hoy es un día difícil, tachar, eliminar y deshacer.
 - La barra inferior no se aprieta más.
 
-**Alternativa (si prefieres la octava pestaña):** agregar «Bandeja de entrada» como pestaña nueva que lee la misma colección `activities`, y dejar «Organiza tu día» para Cyclia te asiste y Día difícil. Así no hay datos duplicados, pero sí dos pantallas parecidas.
+**Alternativa (si prefieres la octava pestaña):** agregar «Bandeja de entrada» como pestaña nueva que lee la misma colección `activities`, y dejar «Organiza tu día» para Camilapp te asiste y Día difícil. Así no hay datos duplicados, pero sí dos pantallas parecidas.
 
 ### Pantallas
 
@@ -81,14 +81,14 @@ Las actividades guardan fecha y hora **locales** como texto, más la zona horari
 
 Las pantallas completas se muestran **dentro** de la pestaña, como una vista a pantalla completa que tapa la barra inferior mientras está abierta, con la X para volver. No se agrega un enrutador nuevo.
 
-La hoja actual de crear actividad (`CreateActivitySheet`) y la de revisar (`ActivityReviewSheet`) se reemplazan por la pantalla nueva. La propuesta de duración de Cyclia se conserva como sugerencia dentro de «Duración».
+La hoja actual de crear actividad (`CreateActivitySheet`) y la de revisar (`ActivityReviewSheet`) se reemplazan por la pantalla nueva. La propuesta de duración de Camilapp se conserva como sugerencia dentro de «Duración».
 
 ### Componentes
 
 **Se reutilizan:**
 - `WeekStrip`, `ActivityItem`, `AgendaList` y `DayActivityList`;
 - `overlappingActivity` y `endClock` (cálculo de choques y hora de término);
-- `toDraft`, `PlusNotice` y los colores de Cyclia (`#3A44C4`, `#F6E27F`, `#F49A9E`, `#A9C4F0`, `#1B1F5E` y el fondo `#E3F1FB`, que son los del código; los del prompt son aproximados).
+- `toDraft`, `PlusNotice` y los colores de Camilapp (`#3A44C4`, `#F6E27F`, `#F49A9E`, `#A9C4F0`, `#1B1F5E` y el fondo `#E3F1FB`, que son los del código; los del prompt son aproximados).
 
 **Nuevos:**
 - `TaskEditorScreen.tsx`: crear y editar, en pantalla completa;
@@ -113,7 +113,7 @@ Todo va en el mismo documento `users/{uid}/activities/{id}`, con campos **opcion
 | Campo nuevo | Tipo | Uso |
 |-------------|------|-----|
 | `color` | texto, una de 8 claves (`coral`, `naranjo`, `amarillo`, `verde`, `azulgris`, `lavanda`, `burdeo`, `azul`) | Franja de color en la tarjeta |
-| `subtasks` | lista de `{ id, title, done, order }`, máximo 30 | Subtareas con progreso. Los `steps` de Cyclia te asiste se convierten en subtareas al abrirlos |
+| `subtasks` | lista de `{ id, title, done, order }`, máximo 30 | Subtareas con progreso. Los `steps` de Camilapp te asiste se convierten en subtareas al abrirlos |
 | `alerts` | lista de claves sin repetir: `inicio`, `fin`, `5`, `15`, `30`, `60` | Alertas configuradas |
 | `recurrence` | `{ frequency: 'diaria' \| 'semanal' \| 'mensual', weekdays?: number[], until?: AAAA-MM-DD }` o `null` | Regla de repetición |
 | `exceptions` | lista de fechas | Ocurrencias borradas o editadas por separado |
@@ -134,8 +134,8 @@ Guardar las alertas es sencillo. **Entregarlas de verdad** con el teléfono bloq
 | Opción | Qué hace | Funciona con la app cerrada | Costo y trabajo |
 |--------|----------|------------------------------|-----------------|
 | **A. Solo guardar las alertas** | Se configuran y se ven en la tarea, pero no avisan | ❌ | Bajo. Se indica en la app «Las alertas todavía no envían avisos» |
-| **B. Avisos con la app abierta** | El navegador muestra la notificación mientras Cyclia está abierta en alguna pestaña | ❌ | Bajo-medio. Poco confiable en un teléfono |
-| **C. Avisos reales (push)** | Service worker + Firebase Cloud Messaging + una tarea programada en Vercel (Vercel Cron) que revisa cada minuto qué alertas vencen y las envía desde el servidor | ✅ (en iPhone, solo si Cyclia se instala en la pantalla de inicio) | Alto. Necesita una cuenta de servicio de Firebase en el servidor y guardar el token de cada teléfono |
+| **B. Avisos con la app abierta** | El navegador muestra la notificación mientras Camilapp está abierta en alguna pestaña | ❌ | Bajo-medio. Poco confiable en un teléfono |
+| **C. Avisos reales (push)** | Service worker + Firebase Cloud Messaging + una tarea programada en Vercel (Vercel Cron) que revisa cada minuto qué alertas vencen y las envía desde el servidor | ✅ (en iPhone, solo si Camilapp se instala en la pantalla de inicio) | Alto. Necesita una cuenta de servicio de Firebase en el servidor y guardar el token de cada teléfono |
 
 **Recomendación:** implementar **A** ahora, para que el formulario quede completo y honesto, y planificar **C** como etapa propia. La opción C también resuelve los recordatorios del ciclo, que hoy tampoco avisan.
 
@@ -163,8 +163,8 @@ El día seleccionado se conserva al volver. La X pide confirmación si hay cambi
 | Riesgo | Cómo se controla |
 |--------|------------------|
 | Recurrencias: la lógica más delicada, por fechas, excepciones y meses cortos (por ejemplo, el 31 en febrero) | Lógica pura con pruebas propias. Los meses sin ese día se saltan |
-| «Hoy es un día difícil», Tu patrón y Cyclia te asiste leen `activities` y no conocen las repeticiones | En la primera versión trabajan con las actividades reales; las repeticiones virtuales se suman después. Se documenta |
-| Reemplazar las hojas de crear y editar puede romper Cyclia te asiste (que crea actividades) | Cyclia te asiste sigue guardando igual. Solo cambia el formulario manual |
+| «Hoy es un día difícil», Tu patrón y Camilapp te asiste leen `activities` y no conocen las repeticiones | En la primera versión trabajan con las actividades reales; las repeticiones virtuales se suman después. Se documenta |
+| Reemplazar las hojas de crear y editar puede romper Camilapp te asiste (que crea actividades) | Camilapp te asiste sigue guardando igual. Solo cambia el formulario manual |
 | Reglas de Firestore nuevas sin publicar: el guardado falla | Se publican en el mismo paso, con tu autorización |
 | Zona horaria: viajes o cambio de hora | Fecha y hora siguen siendo locales. Las alertas (opción C) se calculan con `timeZone` |
 | Barra inferior más apretada (si se elige la octava pestaña) | Con la recomendación de reutilizar «Organiza tu día» no cambia |

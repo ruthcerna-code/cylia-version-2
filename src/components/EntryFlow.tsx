@@ -68,8 +68,8 @@ export function EntryFlow({
     <div className="h-dvh flex justify-center" style={{ background: 'var(--perle)' }}>
       <div className="channel-frame !min-h-0 h-full flex flex-col">
         <header className="shrink-0 px-5 pt-10">
-          <p className="login-kicker font-serif text-[15px] font-semibold tracking-[0.18em]">CYCLIA</p>
-          <h1 className="login-title font-serif text-4xl">Entra a Cyclia</h1>
+          <p className="login-kicker font-serif text-[15px] font-semibold tracking-[0.18em]">CAMILAPP</p>
+          <h1 className="login-title font-serif text-4xl">Entra a Camilapp</h1>
           <p className="login-copy mt-2 text-sm font-semibold">Entra con tu correo. Si todavía no tienes cuenta, se crea con ese correo. Si ya la tienes, verás tu calendario.</p>
         </header>
         <main className="flex-1 overflow-y-auto px-5 pt-6 pb-8">
@@ -109,7 +109,7 @@ export function RegionScreen({ onSelect, onLeave }: { onSelect: (region: 'Chile'
   return (
     <Frame>
       <p className="text-[10px] font-bold uppercase tracking-[0.22em]" style={{ color: 'var(--emeraude)' }}>Región</p>
-      <h1 className="font-serif text-4xl mt-6" style={{ color: 'var(--emeraude)' }}>¿Desde dónde usas Cyclia?</h1>
+      <h1 className="font-serif text-4xl mt-6" style={{ color: 'var(--emeraude)' }}>¿Desde dónde usas Camilapp?</h1>
       <p className="text-sm mt-2 mb-8" style={{ color: 'var(--emeraude-deep)' }}>Elige Chile o Perú para personalizar el canal.</p>
       <div className="flex flex-col gap-3">
         {(['Chile', 'Perú'] as const).map((region) => (

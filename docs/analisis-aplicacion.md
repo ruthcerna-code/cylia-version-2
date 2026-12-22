@@ -1,10 +1,10 @@
-# Análisis de la aplicación Cyclia
+# Análisis de la aplicación Camilapp
 
 Fecha: 17-11-2026 · Rama `reenfoque-energia` · Incluye el trabajo del día, que todavía no está en commit.
 
 ## Resumen
 
-**Cyclia funciona y la base es sólida.** El cálculo del ciclo, los modos de etapa, el registro diario y las funciones nuevas están construidos y probados (107 pruebas automáticas). La IA ya funciona con Claude Haiku 5.5. La privacidad está bien pensada: consentimiento por versiones, datos aislados por cuenta y nada de nombre ni correo hacia la IA.
+**Camilapp funciona y la base es sólida.** El cálculo del ciclo, los modos de etapa, el registro diario y las funciones nuevas están construidos y probados (107 pruebas automáticas). La IA ya funciona con Claude Haiku 5.5. La privacidad está bien pensada: consentimiento por versiones, datos aislados por cuenta y nada de nombre ni correo hacia la IA.
 
 **Antes de cobrar la preventa** hay que resolver cinco cosas:
 1. Los textos legales tienen campos sin completar (`[PENDIENTE: responsable del tratamiento]`).
@@ -40,11 +40,11 @@ Fecha: 17-11-2026 · Rama `reenfoque-energia` · Incluye el trabajo del día, qu
 | Fases y guía de bienestar | ✅ | `PhaseKnowledge.tsx`, `PhaseGuide.tsx` |
 | Organiza tu día (lista por hora) | ✅ | `src/components/plan/OrganizaTuDia.tsx` |
 | Orden del día por plazo, importancia, energía y «Puede esperar» | ⚠️ Código sin pantalla | `src/utils/dayPlan.ts`, `OrganizaDia.tsx` |
-| Cyclia te asiste (chat que guarda la conversación) | ✅ | `CycliaTeAsiste.tsx`, `src/plan/assist.ts` |
+| Camilapp te asiste (chat que guarda la conversación) | ✅ | `CycliaTeAsiste.tsx`, `src/plan/assist.ts` |
 | Hoy es un día difícil | ✅ | `src/plan/difficultDay.ts` |
 | Tu patrón propio | ✅ | `src/utils/ownPattern.ts` |
 | Análisis del día con IA | ✅ | `server.ts` `/api/analyze` |
-| Chat Cyclia IA | ✅ | `ChatPanel.tsx`, `/api/chat` |
+| Chat Camilapp IA | ✅ | `ChatPanel.tsx`, `/api/chat` |
 | Consentimiento, exportación y solicitudes de datos | ✅ (ver hallazgos) | `consentRoutes.ts`, `consentHttp.ts` |
 | Recordatorios | ⚠️ Solo la preferencia, sin envío | `CyclePrivacySettings.tsx` |
 | Plan Plus (cobro y restricción) | ❌ | — |
@@ -185,7 +185,7 @@ Ordenados por importancia. 🔴 Alta: resolver antes de cobrar o de tener usuari
   - cada decisión queda registrada con la versión del texto, y la versión vigente es la que manda.
 - **Reglas de Firestore por cuenta:** cada persona solo lee y escribe lo suyo. El registro diario valida las escalas y las opciones.
 - **Cuidado del lenguaje en salud:** la app habla de fases como estimación, dice «muchas mujeres reportan», no calcula fertilidad y alerta sin diagnosticar. La IA tiene prohibido diagnosticar o recetar, y lo cumple.
-- **Respaldo sin IA:** la propuesta de duración y Cyclia te asiste funcionan aunque falte la clave. Tu patrón propio y Hoy es un día difícil no usan IA.
+- **Respaldo sin IA:** la propuesta de duración y Camilapp te asiste funcionan aunque falte la clave. Tu patrón propio y Hoy es un día difícil no usan IA.
 - **Pruebas:** 107 pruebas cubren la lógica crítica, y ya encontraron y corrigieron 4 errores reales.
 - **IA barata y acotada:** Haiku 5.5 con esfuerzo bajo; las 4 tareas juntas costaron menos de medio centavo de dólar.
 

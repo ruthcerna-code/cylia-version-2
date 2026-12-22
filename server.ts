@@ -55,7 +55,7 @@ async function askClaude(system: string, messages: Anthropic.MessageParam[]): Pr
     messages,
   });
   if (response.stop_reason === "refusal") {
-    throw new Error("Cyclia no puede responder esa consulta. Si es un tema de salud, consúltalo con un profesional.");
+    throw new Error("Camilapp no puede responder esa consulta. Si es un tema de salud, consúltalo con un profesional.");
   }
   return response.content
     .filter((block): block is Anthropic.TextBlock => block.type === "text")
@@ -64,7 +64,7 @@ async function askClaude(system: string, messages: Anthropic.MessageParam[]): Pr
     .trim();
 }
 
-/** The API needs the first message to be hers. Earlier Cyclia greetings are dropped. */
+/** The API needs the first message to be hers. Earlier Camilapp greetings are dropped. */
 function chatMessages(history: unknown, message: string): Anthropic.MessageParam[] {
   const rows: Anthropic.MessageParam[] = (Array.isArray(history) ? history : [])
     .map((item: any) => ({
@@ -78,19 +78,19 @@ function chatMessages(history: unknown, message: string): Anthropic.MessageParam
   return rows;
 }
 
-// System Instruction for Cyclia
+// System Instruction for Camilapp
 const CYCLIA_SYSTEM_PROMPT = `
-Eres Cyclia, una asistente de bienestar. Hablas en español, con un tono cercano y sin juzgar.
+Eres Camilapp, una asistente de bienestar. Hablas en español, con un tono cercano y sin juzgar.
 
 Usa solo los datos del contexto. No inventes horas de sueño, energía, fase ni hormonas.
-Cyclia no mide hormonas. Si hay fase, es una estimación a partir de la fecha de la regla y la duración del ciclo. Di "muchas mujeres reportan" y no lo presentes como un hecho del cuerpo de esta persona.
+Camilapp no mide hormonas. Si hay fase, es una estimación a partir de la fecha de la regla y la duración del ciclo. Di "muchas mujeres reportan" y no lo presentes como un hecho del cuerpo de esta persona.
 Si el contexto dice que no hay fase, no escribas una fase.
 Energía, concentración, cansancio, ánimo, estrés y dolor van de 1 a 5. En energía y concentración, 5 es mucho. En sueño, cansancio, ánimo, estrés y dolor, 5 es peor. No inviertas las escalas.
 Si hay horas de sueño, úsalas. Menos de 7 horas puede explicar una energía baja. Unas 7 a 9 horas no explican el cansancio por dormir poco.
 Si marcó fluido cervical, estado anímico, energía en palabras o sensaciones, usa esas palabras. Clara de huevo no es fertilidad. Inquieta no es energía alta ni baja. Ninguno significa que no marcó esa sensación.
 Si registró celiaquía, diabetes, obesidad o depresión, no cambies su tratamiento ni su insulina. Puedes bajar el ritmo de la idea y sugerir consultar si el malestar sigue.
 
-Cyclia no diagnostica ni receta.
+Camilapp no diagnostica ni receta.
 
 FORMATO DE RESPUESTA REQUERIDO:
 Siempre que analices un registro diario o des recomendaciones de bienestar completas, intenta estructurar tu respuesta utilizando la siguiente plantilla o secciones similares con emojis:
@@ -174,7 +174,7 @@ app.post("/api/analyze", async (req, res) => {
     res.status(isInvalidAiKey(error) ? 503 : 500).json({
       error: isInvalidAiKey(error)
         ? "El asistente no está disponible: falta configurar la clave de la IA en el servidor."
-        : "Cyclia no pudo analizar el registro esta vez. Puedes intentarlo de nuevo.",
+        : "Camilapp no pudo analizar el registro esta vez. Puedes intentarlo de nuevo.",
     });
   }
 });
@@ -208,7 +208,7 @@ Responde a la consulta con esos datos. Si pregunta por su ciclo y no hay fase, d
     res.status(isInvalidAiKey(error) ? 503 : 500).json({
       error: isInvalidAiKey(error)
         ? "El asistente no está disponible: falta configurar la clave de la IA en el servidor."
-        : "Cyclia no pudo responder esta vez. Puedes intentarlo de nuevo.",
+        : "Camilapp no pudo responder esta vez. Puedes intentarlo de nuevo.",
     });
   }
 });
@@ -250,7 +250,7 @@ app.post("/api/plan-activity", async (req, res) => {
       }
     }
     if (!proposal) {
-      res.status(422).json({ error: "Cyclia no pudo armar una propuesta esta vez. Puedes intentarlo de nuevo." });
+      res.status(422).json({ error: "Camilapp no pudo armar una propuesta esta vez. Puedes intentarlo de nuevo." });
       return;
     }
     res.json({ proposal });
@@ -267,7 +267,7 @@ app.post("/api/plan-activity", async (req, res) => {
       }
     }
     console.error("Error en propuesta de actividad:", error);
-    res.status(500).json({ error: "Cyclia no pudo armar una propuesta esta vez. Puedes intentarlo de nuevo." });
+    res.status(500).json({ error: "Camilapp no pudo armar una propuesta esta vez. Puedes intentarlo de nuevo." });
   }
 });
 
@@ -309,7 +309,7 @@ app.post("/api/assist-activity", async (req, res) => {
       }
     }
     if (!analysis) {
-      res.status(422).json({ error: "Cyclia no pudo analizar la actividad esta vez. Puedes intentarlo de nuevo." });
+      res.status(422).json({ error: "Camilapp no pudo analizar la actividad esta vez. Puedes intentarlo de nuevo." });
       return;
     }
     res.json({ analysis, fuente: "ia" });
@@ -323,8 +323,8 @@ app.post("/api/assist-activity", async (req, res) => {
       res.json({ analysis: draftAssist(assistUserText(again.data)), fuente: "local" });
       return;
     }
-    console.error("Error en Cyclia te asiste:", error);
-    res.status(500).json({ error: "Cyclia no pudo analizar la actividad esta vez. Puedes intentarlo de nuevo." });
+    console.error("Error en Camilapp te asiste:", error);
+    res.status(500).json({ error: "Camilapp no pudo analizar la actividad esta vez. Puedes intentarlo de nuevo." });
   }
 });
 
@@ -376,7 +376,7 @@ app.post("/api/behavior-pattern", async (req, res) => {
       return;
     }
     console.error("Error en el patrón del mes:", error);
-    res.status(500).json({ error: "Cyclia no pudo estudiar tu mes esta vez. Puedes intentarlo de nuevo." });
+    res.status(500).json({ error: "Camilapp no pudo estudiar tu mes esta vez. Puedes intentarlo de nuevo." });
   }
 });
 
@@ -424,7 +424,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Cyclia está en http://localhost:${PORT}`);
+    console.log(`Camilapp está en http://localhost:${PORT}`);
     for (const address of localNetworkAddresses()) {
       console.log(`En esta red: http://${address}:${PORT}`);
     }

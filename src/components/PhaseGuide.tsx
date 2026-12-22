@@ -185,7 +185,7 @@ export default function PhaseGuide({
     <div className="@container flex min-w-0 flex-col gap-4">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="m-0 text-sm font-semibold text-[#153E40]">Cyclia</p>
+          <p className="m-0 text-sm font-semibold text-[#153E40]">Camilapp</p>
           <h1 className="m-0 text-[36px] font-normal leading-[1.1] text-[#153E40]">Bienestar</h1>
           <p className="m-0 mt-1 max-w-[28ch] text-base leading-snug text-[#153E40]">Ideas para tu ciclo. Muchas mujeres las reportan útiles en estos días.</p>
         </div>
@@ -199,7 +199,7 @@ export default function PhaseGuide({
           <p className="m-0 mt-2 max-w-[40ch] text-base leading-snug text-[#153E40]">Elige otra fase si quieres ver ideas distintas. Tu energía de hoy sigue siendo la que marques.</p>
         </section>
       ) : (
-        <p className="m-0 rounded-[20px] bg-[#FFF8EE] px-4 py-4 text-base leading-normal text-[#153E40]">Elige una fase para ver ideas. Cyclia no estima una fase para hoy.</p>
+        <p className="m-0 rounded-[20px] bg-[#FFF8EE] px-4 py-4 text-base leading-normal text-[#153E40]">Elige una fase para ver ideas. Camilapp no estima una fase para hoy.</p>
       )}
 
       <div className="grid grid-cols-2 gap-2">
@@ -270,7 +270,7 @@ export default function PhaseGuide({
       ))}
       </div>
 
-      <p className="m-0 max-w-[65ch] text-sm leading-normal text-[#3E6466]">Cyclia no mide hormonas. Estas ideas son educativas y no indican un tratamiento.</p>
+      <p className="m-0 max-w-[65ch] text-sm leading-normal text-[#3E6466]">Camilapp no mide hormonas. Estas ideas son educativas y no indican un tratamiento.</p>
     </div>
   );
 }

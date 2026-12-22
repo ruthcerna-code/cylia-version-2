@@ -201,7 +201,7 @@ export default function TaskEditorScreen({
         }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.proposal) throw new Error(typeof data.error === 'string' ? data.error : 'Cyclia no pudo sugerir una duración esta vez.');
+      if (!response.ok || !data.proposal) throw new Error(typeof data.error === 'string' ? data.error : 'Camilapp no pudo sugerir una duración esta vez.');
       const minutes = Number(data.proposal.duracion_min);
       setForm((current) => {
         const nextStarts = availableStarts(activities, current.date, minutes, { ignoreId: activity?.id });
@@ -211,7 +211,7 @@ export default function TaskEditorScreen({
       setFromCyclia(true);
       setSuggestNote(String(data.proposal.motivo || ''));
     } catch (reason) {
-      setSuggestNote(reason instanceof Error ? reason.message : 'Cyclia no pudo sugerir una duración esta vez.');
+      setSuggestNote(reason instanceof Error ? reason.message : 'Camilapp no pudo sugerir una duración esta vez.');
     } finally {
       setSuggestBusy(false);
     }
@@ -363,7 +363,7 @@ export default function TaskEditorScreen({
                 </button>
               )}
             </div>
-            <p className="m-0 text-xs text-[#3E6466]">Cyclia usa la importancia y la fecha límite para armar tu foco de hoy.</p>
+            <p className="m-0 text-xs text-[#3E6466]">Camilapp usa la importancia y la fecha límite para armar tu foco de hoy.</p>
           </section>
 
           <section className={SECTION} aria-labelledby="duracion-titulo">
@@ -422,7 +422,7 @@ export default function TaskEditorScreen({
                   onClick={() => { void suggest(); }}
                   className="flex h-11 cursor-pointer items-center justify-center rounded-full bg-[#FF8243] px-4 text-sm font-semibold text-[#153E40] disabled:opacity-50"
                 >
-                  {suggestBusy ? 'Cyclia está mirando el día…' : 'Sugerir duración con Cyclia'}
+                  {suggestBusy ? 'Camilapp está mirando el día…' : 'Sugerir duración con Camilapp'}
                 </button>
                 {suggestNote && <p className="m-0 text-sm text-[#245456]" role="status">{suggestNote}</p>}
               </div>

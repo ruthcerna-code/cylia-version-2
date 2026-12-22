@@ -1,10 +1,10 @@
-# Cyclia
+# Camilapp
 
-Cyclia es una app de teléfono para el bienestar femenino. Conecta el ciclo menstrual con la energía de hoy, la organización del día y el bienestar diario. Estima la fase del ciclo, guarda registros diarios, ayuda a planificar las actividades y ofrece un asistente de IA.
+Camilapp es una app de teléfono para el bienestar femenino. Conecta el ciclo menstrual con la energía de hoy, la organización del día y el bienestar diario. Estima la fase del ciclo, guarda registros diarios, ayuda a planificar las actividades y ofrece un asistente de IA.
 
 La interfaz está hecha para la pantalla del celular: una sola columna de hasta 480 px y una barra de siete pestañas abajo. Hoy se abre en el navegador. Todavía no es un paquete de Google Play.
 
-> Cyclia es educativa y de bienestar: no diagnostica ni receta, y no reemplaza a un profesional de salud.
+> Camilapp es educativa y de bienestar: no diagnostica ni receta, y no reemplaza a un profesional de salud.
 
 Repositorio: https://github.com/ruthcerna-code/cylia-version-2
 Rama principal: `main`. El trabajo se hace en `develop` o en ramas de función (por ejemplo `reenfoque-energia`).
@@ -32,7 +32,7 @@ Variables de entorno (ver `.env.example`):
 
 | Variable | Para qué sirve |
 |----------|----------------|
-| `ANTHROPIC_API_KEY` | Clave de Claude (Anthropic). Solo en el servidor. Sin ella, el análisis y el chat no responden; la propuesta de duración y Cyclia te asiste usan un cálculo local. Guía paso a paso: [docs/configurar-clave-claude.md](docs/configurar-clave-claude.md) |
+| `ANTHROPIC_API_KEY` | Clave de Claude (Anthropic). Solo en el servidor. Sin ella, el análisis y el chat no responden; la propuesta de duración y Camilapp te asiste usan un cálculo local. Guía paso a paso: [docs/configurar-clave-claude.md](docs/configurar-clave-claude.md) |
 | `APP_URL` | Origen de la app. En local, `http://localhost:3001` |
 | `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` | Configuración pública de Firebase. Sin `VITE_FIREBASE_API_KEY` no se puede entrar con correo |
 
@@ -88,19 +88,19 @@ El navegador habla con Express. Express llama a Claude solo cuando la persona au
 | Ruta | Qué hace | Requiere |
 |------|----------|----------|
 | `POST /api/analyze` | Análisis del registro de un día | Sesión y autorización del asistente |
-| `POST /api/chat` | Chat Cyclia IA, con hasta 20 mensajes de historial | Sesión y autorización del asistente |
+| `POST /api/chat` | Chat Camilapp IA, con hasta 20 mensajes de historial | Sesión y autorización del asistente |
 | `POST /api/plan-activity` | Propone cuánto tiempo dedicar a una actividad según la energía | Sesión y autorización del asistente. Sin clave, usa un cálculo local |
 | `POST /api/behavior-pattern` | Tu patrón del mes: recibe los parámetros de comportamiento del mes (`actual`) y del anterior (`anterior`), y devuelve el patrón escrito por la IA | Sesión y autorización del asistente. Sin clave, responde `fuente: local` y la app arma el patrón sin IA |
-| `POST /api/assist-activity` | Cyclia te asiste: recibe la conversación (`mensajes`, hasta 30) y la fecha de hoy (`hoy`). Devuelve una pregunta, o la actividad con pasos, esfuerzo, duración y, si ella los mencionó, día y hora | Sesión y autorización del asistente. Sin clave, usa una estimación local |
+| `POST /api/assist-activity` | Camilapp te asiste: recibe la conversación (`mensajes`, hasta 30) y la fecha de hoy (`hoy`). Devuelve una pregunta, o la actividad con pasos, esfuerzo, duración y, si ella los mencionó, día y hora | Sesión y autorización del asistente. Sin clave, usa una estimación local |
 | `GET /api/consent/status`, `GET /api/consent/history`, `POST /api/consent/decisions` | Estado, historial y registro de las autorizaciones | Sesión |
 | `POST /api/data-requests` | Solicitud de acceso, corrección o eliminación | Sesión |
 | `GET /api/account/export` | Descarga un JSON con los datos de la cuenta | Sesión |
 
-Si la IA se niega a responder una consulta, Cyclia contesta con un mensaje que sugiere consultar a un profesional. Si la clave falta o es inválida, el análisis y el chat responden "falta configurar la clave de la IA".
+Si la IA se niega a responder una consulta, Camilapp contesta con un mensaje que sugiere consultar a un profesional. Si la clave falta o es inválida, el análisis y el chat responden "falta configurar la clave de la IA".
 
 ### Acceso
 
-- **Correo y contraseña.** Un solo formulario, con contraseña de al menos 6 caracteres. Hay que marcar que se leyó la política. Si el correo no existe, Firebase crea la cuenta y Cyclia lo avisa. Si existe y la contraseña coincide, abre la sesión. Si la contraseña no coincide, no entra y no crea una cuenta duplicada.
+- **Correo y contraseña.** Un solo formulario, con contraseña de al menos 6 caracteres. Hay que marcar que se leyó la política. Si el correo no existe, Firebase crea la cuenta y Camilapp lo avisa. Si existe y la contraseña coincide, abre la sesión. Si la contraseña no coincide, no entra y no crea una cuenta duplicada.
 - **Duración de la sesión.** La sesión vive en la pestaña del navegador donde se entró: sobrevive a una recarga, pero termina al cerrar la pestaña. Otra pestaña pide entrar de nuevo.
 - **Contraseña olvidada.** «¿Olvidaste tu contraseña?» pide a Firebase un correo con un enlace. El mensaje no dice si ese correo tiene cuenta.
 - **Administración.** No hay cuentas de administración dentro de la app. Las cuentas se ven, se bloquean o se borran en la consola de Firebase, en Authentication.
@@ -114,7 +114,7 @@ Al entrar, la persona decide sobre cuatro autorizaciones:
 | Términos de uso (`terms`) | Sí | Usar la app |
 | Política de privacidad (`privacy_notice`) | Sí | Declarar que la leyó |
 | Datos de salud (`health_cycle`) | Sí | Guardar el ciclo, los registros y las estimaciones |
-| Asistente de IA (`gemini_assistant`) | No | Enviar el perfil, los registros y los mensajes a Anthropic (Claude) para el análisis, el chat, la propuesta de duración y Cyclia te asiste. No autoriza entrenar modelos |
+| Asistente de IA (`gemini_assistant`) | No | Enviar el perfil, los registros y los mensajes a Anthropic (Claude) para el análisis, el chat, la propuesta de duración y Camilapp te asiste. No autoriza entrenar modelos |
 
 - El identificador de la autorización de IA sigue siendo `gemini_assistant` por compatibilidad con los registros guardados; el texto nombra a Anthropic (Claude).
 - Cada decisión se guarda en `users/{uid}/consent_events` con la versión del texto (`CONSENT_VERSION` en `src/consentCopy.ts`, hoy `2026-11-borrador-2`). Si cambia el texto, la versión sube y todas las cuentas vuelven a decidir.
@@ -133,19 +133,19 @@ Al entrar, la persona decide sobre cuatro autorizaciones:
 
 | Pestaña | Qué muestra | Datos |
 |---------|-------------|-------|
-| Inicio | Saludo, anillo del día, la fase estimada y sugerencias de comida y bienestar. Desde aquí se abre el chat Cyclia IA | Perfil, `period_records`, registro del día |
+| Inicio | Saludo, anillo del día, la fase estimada y sugerencias de comida y bienestar. Desde aquí se abre el chat Camilapp IA | Perfil, `period_records`, registro del día |
 | Ciclo | Calendario, día seleccionado, próxima regla, alertas, «Tus registros y la proyección», **Tu patrón propio**, Evolución de bienestar (7 días) y Proyección de 3 ciclos | Perfil, `period_records`, `daily_logs` |
 | Fases | Conocimiento por fase. El porcentaje aparece solo con al menos dos registros en esa fase | Perfil, `period_records`, `daily_logs` |
 | Bienestar | Guía de movimiento, nutrición y mente por fase. Lo marcado se guarda en el navegador | Perfil, `period_records` |
 | Registro | ¿Cómo estás hoy?: ánimo, energía, cuerpo, números y notas. Al guardar, ofrece el análisis con IA | `daily_logs` |
-| Bandeja de entrada | Mes y semana, tareas del día con color, estado y subtareas, **Cyclia te asiste**, **Hoy es un día difícil** y el botón **+** para crear una tarea | `activities` |
+| Bandeja de entrada | Mes y semana, tareas del día con color, estado y subtareas, **Camilapp te asiste**, **Hoy es un día difícil** y el botón **+** para crear una tarea | `activities` |
 | Perfil | Cuenta, ciclo, objetivos, privacidad, recordatorios, exportación y solicitudes de datos | Perfil, `consent_events`, `data_requests` |
 
 ## Funciones principales
 
 ### Ciclo y modos de etapa
 
-El cálculo está en `src/utils/cycle.ts` y `src/utils/cycleModel.ts`. Cyclia no mide hormonas: la fase es una estimación a partir de la fecha de la regla y de la duración del ciclo.
+El cálculo está en `src/utils/cycle.ts` y `src/utils/cycleModel.ts`. Camilapp no mide hormonas: la fase es una estimación a partir de la fecha de la regla y de la duración del ciclo.
 
 - **Duración del ciclo.** Se usa la declarada (21 a 45 días, o 28 si dice «no sé») hasta tener tres ciclos completos dentro de ese rango; después, el promedio de los últimos seis.
 - **Fases en un ciclo de 28 días con regla de 5:** días 1–5 menstrual, 6–12 folicular, 13–15 ovulatoria y 16–28 lútea. La ovulación se estima 14 días antes de la próxima regla.
@@ -178,17 +178,17 @@ Pestaña principal de actividades (`src/components/plan/`; antes se llamaba «Or
 - **Encabezado.** Botón con el mes y el año (`MonthPicker.tsx`) que abre los 12 meses de un año; «Hoy» vuelve al día actual.
 - **Semana** (`WeekStrip.tsx`). Los días son lavanda; el elegido es coral con borde azul marino; hoy dice «Hoy» y su número va en un círculo azul marino. Al volver de crear o editar se queda en el día de la tarea.
 - **Tarjetas** (`ActivityItem.tsx`). Franja del color elegido (lavanda si no eligió), hora, duración, estado y avance de subtareas («3/6»). El estado se calcula en `src/plan/task.ts`: Pendiente, En curso, Vencida, Completada o No realizada. Pasar la hora nunca la marca como completada. Tocar la tarjeta abre **Editar tarea**.
-- **Nueva tarea y Editar tarea** (`TaskEditorScreen.tsx`). Se abren con el botón amarillo **+**, desde «Agendar» en Inicio o desde Cyclia te asiste. Es una sola pantalla completa con scroll:
+- **Nueva tarea y Editar tarea** (`TaskEditorScreen.tsx`). Se abren con el botón amarillo **+**, desde «Agendar» en Inicio o desde Camilapp te asiste. Es una sola pantalla completa con scroll:
   - Nombre, «¿Cuándo?» (fecha), horas rápidas cada 15 minutos u otra hora, y duración (15 min, 30 min, 45 min, 1 h, 1 h 30 o «Más…» en minutos, hasta 18 horas).
   - La hora de término se calcula sola y avisa si termina al día siguiente.
   - Si choca con otra actividad muestra «Ya tienes una actividad programada en este horario» con **Cambiar hora** o **Guardar igual**. Al editar, solo avisa si cambió el horario.
-  - Con el asistente autorizado, **Sugerir duración con Cyclia** usa `POST /api/plan-activity` según la energía de ese día. La fase solo se menciona como algo que «muchas mujeres reportan».
-  - **Más opciones** (abierto al editar): color (8 colores o sin color), **Frecuencia** (por ahora solo «Única vez»; diario, semanal y mensual llegarán en la próxima versión), **¿Necesita alertas?** (al inicio, al terminar, 5, 15 o 30 minutos o 1 hora antes, sin repetir), **¿Algún detalle?** (subtareas: añadir, editar, completar, subir, bajar y eliminar; si la tarea vino de Cyclia te asiste, sus pasos aparecen como subtareas) y **Notas**.
+  - Con el asistente autorizado, **Sugerir duración con Camilapp** usa `POST /api/plan-activity` según la energía de ese día. La fase solo se menciona como algo que «muchas mujeres reportan».
+  - **Más opciones** (abierto al editar): color (8 colores o sin color), **Frecuencia** (por ahora solo «Única vez»; diario, semanal y mensual llegarán en la próxima versión), **¿Necesita alertas?** (al inicio, al terminar, 5, 15 o 30 minutos o 1 hora antes, sin repetir), **¿Algún detalle?** (subtareas: añadir, editar, completar, subir, bajar y eliminar; si la tarea vino de Camilapp te asiste, sus pasos aparecen como subtareas) y **Notas**.
   - Las alertas **se guardan, pero todavía no envían avisos**: la app aún no tiene notificaciones al teléfono.
   - La X pide confirmación si hay cambios sin guardar.
-- **Cyclia te asiste** (`CycliaTeAsiste.tsx`, `src/plan/assist.ts`). Es un chat con la IA:
-  - Ella describe la actividad. Si el alcance no está claro, Cyclia hace una pregunta a la vez. La IA recibe toda la conversación, así que no olvida lo que ella ya respondió.
-  - Cuando la información alcanza, Cyclia muestra la actividad propuesta: nombre, descripción, 2 a 5 pasos, esfuerzo con su motivo y duración estimada. Si ella mencionó día u hora («el jueves a las 15:00»), se usan; si no, se propone el primer horario libre.
+- **Camilapp te asiste** (`CycliaTeAsiste.tsx`, `src/plan/assist.ts`). Es un chat con la IA:
+  - Ella describe la actividad. Si el alcance no está claro, Camilapp hace una pregunta a la vez. La IA recibe toda la conversación, así que no olvida lo que ella ya respondió.
+  - Cuando la información alcanza, Camilapp muestra la actividad propuesta: nombre, descripción, 2 a 5 pasos, esfuerzo con su motivo y duración estimada. Si ella mencionó día u hora («el jueves a las 15:00»), se usan; si no, se propone el primer horario libre.
   - Ella puede editar todo o seguir escribiendo para pedir cambios. **Guardar en mi día** crea la actividad en ese día, a esa hora y con la duración propuesta.
   - La conversación se guarda con la actividad (campo `assistChat`) y se ve al revisarla. Mientras no se guarda, queda en el navegador (`cyclia_asiste_borrador_` más el id de la cuenta) y vuelve al abrir el panel; «Empezar de nuevo» la borra.
 - **Día o Agenda** (`AgendaList.tsx`, `src/plan/agenda.ts`). Bajo los botones hay dos opciones:
@@ -196,7 +196,7 @@ Pestaña principal de actividades (`src/components/plan/`; antes se llamaba «Or
   - **Agenda:** todas las actividades programadas, ordenadas por fecha y hora y agrupadas por día («Hoy», «Mañana», «Sábado, 21 de noviembre»). Las que no tienen hora van al final de su día. «Próximas» muestra desde hoy; «Todas» agrega los días pasados. El número junto a «Agenda» son las pendientes desde hoy. «Ver día» abre ese día en la vista Día.
 - **Cada actividad tiene tres botones de ícono** (`ActivityItem.tsx`, íconos de `lucide-react`), en las dos vistas:
   - **Tachar** (círculo azul con check): la marca como hecha y la tacha; otro toque la destacha. Si pasó la hora sin marcarla, el círculo se pone rosado y dice «Pasó la hora. ¿La hiciste?».
-  - **Editar** (lápiz, fondo amarillo): abre **Editar tarea**, con la conversación con Cyclia al final si la tiene.
+  - **Editar** (lápiz, fondo amarillo): abre **Editar tarea**, con la conversación con Camilapp al final si la tiene.
   - **Eliminar** (papelera, fondo rosado): pide confirmación, la borra y ofrece **Deshacer** durante 6 segundos, que la recupera con sus pasos y su conversación.
 - **Hoy es un día difícil** (`src/plan/difficultDay.ts`, `DifficultDaySheet.tsx`). Con un toque reorganiza las actividades pendientes de hoy en tres grupos:
   - **Se mantiene:** vence hoy, es muy importante, es de cuidado o descanso, o dura 20 minutos o menos.
@@ -204,7 +204,7 @@ Pestaña principal de actividades (`src/components/plan/`; antes se llamaba «Or
   - **Puede esperar:** poco importante, de esfuerzo alto o ya no realizada. Propone el día con menos carga y sin choque de horario en los próximos 7 días, nunca después de su fecha límite. Lo que depende de una tarea movida se mueve con ella.
   - Ella puede cambiar cada tarea de grupo. No se guarda nada hasta que aprueba, y se guarda todo o nada. Después puede **deshacer** el cambio completo durante el resto del día (la copia queda en el navegador). No usa IA.
 
-### Análisis del día y Cyclia IA
+### Análisis del día y Camilapp IA
 
 El contexto que recibe la IA se arma en `src/utils/analysisContext.ts`.
 
@@ -216,7 +216,7 @@ El contexto que recibe la IA se arma en `src/utils/analysisContext.ts`.
 
 - Escalas de 1 a 5. En energía y concentración, 5 es mucho. En calidad de sueño, cansancio, ánimo, estrés y dolor, 5 es peor.
 - Si el detalle del sueño trae horas («7 horas», «6,5 hrs», «5h»), ese número es el dato de sueño: menos de 7 puede explicar una energía baja; entre 7 y 9 no explica el cansancio por dormir poco.
-- Clara de huevo se guarda como descripción: Cyclia no calcula fertilidad. Inquieta no es energía alta ni baja.
+- Clara de huevo se guarda como descripción: Camilapp no calcula fertilidad. Inquieta no es energía alta ni baja.
 - Las reglas de la IA (`CYCLIA_SYSTEM_PROMPT` en `server.ts`) le prohíben diagnosticar, recetar o cambiar un tratamiento.
 - El análisis queda en `daily_logs` (campo `aiAnalysis`) y el chat en `messages`.
 
@@ -230,7 +230,7 @@ Desde Perfil → Privacidad y datos se ven las autorizaciones y su historial, se
 
 ### Funciones Plus (activadas temporalmente)
 
-Seis funciones son de pago (Cyclia Plus) y por ahora están activadas para todas las cuentas: **Hoy es un día difícil**, **Tu patrón propio**, **Tu patrón del mes**, **Cyclia te asiste**, **Análisis del día con IA** y **Chat Cyclia IA**. Llevan la etiqueta «PLUS».
+Seis funciones son de pago (Camilapp Plus) y por ahora están activadas para todas las cuentas: **Hoy es un día difícil**, **Tu patrón propio**, **Tu patrón del mes**, **Camilapp te asiste**, **Análisis del día con IA** y **Chat Camilapp IA**. Llevan la etiqueta «PLUS».
 
 - Antes de usar cada una aparece un aviso: «La opción que estás probando es de pago», con el nombre de la función y que está activada temporalmente. Ella toca **OK, seguir** y continúa.
 - El aviso aparece una vez por función en cada sesión. Para que aparezca siempre, cambia `PLUS_NOTICE_REPEAT` a `'always'` en `src/plus/plusFeatures.ts`.
@@ -258,7 +258,7 @@ Si en «Elige tu foco» (o en Perfil → Objetivos) marcó **Salud física** (id
 
 ### Tu patrón del mes (comportamiento)
 
-En la pestaña Ciclo (`src/utils/behavior.ts`, `src/components/BehaviorReportCard.tsx`, `src/plan/behaviorPrompt.ts`). Cyclia estudia el comportamiento de cada usuaria mes a mes.
+En la pestaña Ciclo (`src/utils/behavior.ts`, `src/components/BehaviorReportCard.tsx`, `src/plan/behaviorPrompt.ts`). Camilapp estudia el comportamiento de cada usuaria mes a mes.
 
 - **Meses:** bloques de 30 días contados desde su primer registro. El primer patrón está disponible cuando pasa más de un mes, al empezar el segundo. Antes, la tarjeta dice cuántos días faltan.
 - **Parámetros de comportamiento de cada mes:**
@@ -270,7 +270,7 @@ En la pestaña Ciclo (`src/utils/behavior.ts`, `src/components/BehaviorReportCar
   - los 3 síntomas más frecuentes;
   - actividades planificadas y completadas, por esfuerzo y según la energía del día.
   Son solo cifras: no incluyen notas, nombre ni contacto.
-- **La IA estudia los parámetros:** `POST /api/behavior-pattern` envía a Claude los parámetros del mes y, desde el segundo informe, los del mes anterior para comparar. Devuelve título, resumen, de 2 a 4 patrones con su respaldo y una sugerencia. Con menos de 10 registros en el mes no describe un patrón. Sin clave de IA o sin la autorización del asistente, Cyclia arma el patrón con las mismas cifras, sin IA.
+- **La IA estudia los parámetros:** `POST /api/behavior-pattern` envía a Claude los parámetros del mes y, desde el segundo informe, los del mes anterior para comparar. Devuelve título, resumen, de 2 a 4 patrones con su respaldo y una sugerencia. Con menos de 10 registros en el mes no describe un patrón. Sin clave de IA o sin la autorización del asistente, Camilapp arma el patrón con las mismas cifras, sin IA.
 - **Almacenamiento:** cada mes se guarda en `users/{uid}/behavior/mes-N`, con los parámetros y el informe. Los meses anteriores se ven en «Meses anteriores».
 - **Aviso:** al cumplir cada mes aparece un aviso en la app («Ya cumpliste tu primer mes de registros…»), una vez por mes.
 - Es una función Plus: antes de verlo aparece el aviso de opción de pago.
@@ -288,12 +288,12 @@ Cada documento cuelga de `users/{uid}`, y solo esa persona lo lee o lo edita (`f
 | Perfil | `users/{uid}` | Nombre, edad, nacimiento, ciclo, anticonceptivo, situación, modo perimenopausia, condiciones y recordatorios |
 | `daily_logs` | `users/{uid}/daily_logs/{fecha}` | Escalas, sueño, fluido cervical, estado anímico, energía, sensaciones, manchado, síntomas, bochornos y el análisis |
 | `period_records` | `users/{uid}/period_records/{id}` | Una regla: inicio, fin, volumen y dolor de 0 a 3 |
-| `messages` | `users/{uid}/messages/{id}` | Chat con Cyclia: rol, texto y momento |
-| `activities` | `users/{uid}/activities/{id}` | Actividad, fecha, horario, duración, esfuerzo, importancia, fecha límite, pasos, estado y, si se creó con Cyclia te asiste, la conversación (`assistChat`, hasta 40 mensajes) |
+| `messages` | `users/{uid}/messages/{id}` | Chat con Camilapp: rol, texto y momento |
+| `activities` | `users/{uid}/activities/{id}` | Actividad, fecha, horario, duración, esfuerzo, importancia, fecha límite, pasos, estado y, si se creó con Camilapp te asiste, la conversación (`assistChat`, hasta 40 mensajes) |
 | `consent_events` | `users/{uid}/consent_events/{id}` | Cada decisión de consentimiento, con la versión del texto |
 | `data_requests` | `users/{uid}/data_requests/{id}` | Solicitudes de acceso, corrección o eliminación |
 | `movement_days` | `users/{uid}/movement_days/{fecha}` | Tu movimiento de hoy: `date`, `suggestedIds`, `doneIds`, `dislikedIds` y `updatedAt`. Solo la dueña lee y escribe |
-| `behavior` | `users/{uid}/behavior/mes-{N}` | Parámetros de comportamiento de cada mes y el patrón que escribió Cyclia |
+| `behavior` | `users/{uid}/behavior/mes-{N}` | Parámetros de comportamiento de cada mes y el patrón que escribió Camilapp |
 | `focus`, `day_plans` | `users/{uid}/...` | Datos de versiones anteriores (Mi Foco y el plan por minutos). La app actual ya no los escribe; se borran al eliminar la cuenta |
 
 **Exportación y borrado de la cuenta:**

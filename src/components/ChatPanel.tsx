@@ -102,7 +102,7 @@ export default function ChatPanel({
     const text = textToSend.trim();
     if (!text) return;
     if (!assistantEnabled) {
-      setBlockedNotice('Cyclia IA permanece desactivada hasta que autorices ese tratamiento en Privacidad y datos. El seguimiento del ciclo no depende de esta opción.');
+      setBlockedNotice('Camilapp IA permanece desactivada hasta que autorices ese tratamiento en Privacidad y datos. El seguimiento del ciclo no depende de esta opción.');
       return;
     }
 
@@ -154,7 +154,7 @@ export default function ChatPanel({
       const errorMsg: ChatMessage = {
         id: crypto.randomUUID(),
         role: 'assistant',
-        content: "⚠️ Hubo un error al comunicarme con Cyclia. Inténtalo de nuevo en unos minutos.",
+        content: "⚠️ Hubo un error al comunicarme con Camilapp. Inténtalo de nuevo en unos minutos.",
         timestamp: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
       };
       onAddMessage(errorMsg);
@@ -163,7 +163,7 @@ export default function ChatPanel({
     }
   };
 
-  // Helper parser to render Cyclia's structured responses into beautiful visual blocks
+  // Helper parser to render Camilapp's structured responses into beautiful visual blocks
   const parseCycliaResponse = (text: string) => {
     if (!text) return null;
 
@@ -297,7 +297,7 @@ export default function ChatPanel({
       <div className="flex items-center gap-3 rounded-[20px] bg-[#FFF8EE] px-4 py-4 text-[#153E40]">
         <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFC0CB] font-serif text-[22px] text-[#153E40]">C</div>
         <div className="flex-1">
-          <h4 className="m-0 text-2xl font-normal leading-[1.2]">Cyclia IA</h4>
+          <h4 className="m-0 text-2xl font-normal leading-[1.2]">Camilapp IA</h4>
           <p className="m-0 text-sm text-[#3E6466]">Tu asistente de ciclo y bienestar</p>
         </div>
         
@@ -317,7 +317,7 @@ export default function ChatPanel({
       <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4 min-h-[260px] max-h-[460px]">
         {blockedNotice && <p className="rounded-[16px] bg-[#FFF6CF] p-3 text-sm text-[#153E40]" role="status">{blockedNotice}</p>}
         {!assistantEnabled && !blockedNotice && (
-          <p className="rounded-[16px] bg-[#FFF6CF] p-3 text-sm text-[#153E40]">Cyclia IA permanece desactivada hasta que autorices ese tratamiento en Privacidad y datos. El seguimiento del ciclo no depende de esta opción.</p>
+          <p className="rounded-[16px] bg-[#FFF6CF] p-3 text-sm text-[#153E40]">Camilapp IA permanece desactivada hasta que autorices ese tratamiento en Privacidad y datos. El seguimiento del ciclo no depende de esta opción.</p>
         )}
         {chatHistory.length === 0 ? (
           <div className="text-center py-8 px-4 space-y-4">
@@ -377,7 +377,7 @@ export default function ChatPanel({
                 <span className="w-1.5 h-1.5 bg-[#1E5631] rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
                 <span className="w-1.5 h-1.5 bg-[#1E5631] rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
               </span>
-              <span>Cyclia está pensando...</span>
+              <span>Camilapp está pensando...</span>
             </div>
           </div>
         )}
@@ -399,7 +399,7 @@ export default function ChatPanel({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && !isLoading && handleSend(input)}
-            placeholder="Pregúntale a Cyclia…"
+            placeholder="Pregúntale a Camilapp…"
             disabled={isLoading}
             className="h-12 flex-1 rounded-full border-[1.5px] border-[#E7D3C6] bg-[#FFF8EE] px-4 text-[15px] text-[#153E40] outline-none"
           />

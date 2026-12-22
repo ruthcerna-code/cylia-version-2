@@ -57,7 +57,7 @@ export function indicatorNote(log: DailyLog | undefined): string | null {
   const parts: string[] = [];
   if (log.cervicalFluid) {
     parts.push(log.cervicalFluid === 'clara_de_huevo'
-      ? 'Marcaste fluido clara de huevo. Muchas mujeres lo asocian con días fértiles. Cyclia no calcula fertilidad.'
+      ? 'Marcaste fluido clara de huevo. Muchas mujeres lo asocian con días fértiles. Camilapp no calcula fertilidad.'
       : `Marcaste fluido ${FLUID_LABEL[log.cervicalFluid]}.`);
   }
   if (log.feltState) parts.push(`Tu estado marcado es ${log.feltState}.`);

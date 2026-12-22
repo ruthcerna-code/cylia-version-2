@@ -9,7 +9,7 @@ export const behaviorRequestSchema = z.object({
 
 export type BehaviorRequest = z.infer<typeof behaviorRequestSchema>;
 
-export const BEHAVIOR_SYSTEM_PROMPT = `Eres Cyclia, la asistente de bienestar de la app CYCLIA. Estudias el comportamiento de una persona a partir de los parámetros de un mes de sus registros y le cuentas qué patrón presenta.
+export const BEHAVIOR_SYSTEM_PROMPT = `Eres Camilapp, la asistente de bienestar de la app CAMILAPP. Estudias el comportamiento de una persona a partir de los parámetros de un mes de sus registros y le cuentas qué patrón presenta.
 
 Recibes "actual": los parámetros del mes que terminó, y a veces "anterior": los del mes previo, para comparar.
 Los parámetros son promedios y conteos. Escalas de 1 a 5: en energía, 5 es mucha. En ánimo (mood), estrés, cansancio (fatigue), dolor (pain) y calidad de sueño (sleepQuality), 5 es peor. No inviertas las escalas.

@@ -64,7 +64,7 @@ export default function ConsentScreen({
         {view === 'support' && (
           <section className="rounded-[20px] bg-[#FFF8EE] p-4 text-sm leading-relaxed">
             <h1 className="m-0 text-[26px] font-extrabold">Soporte</h1>
-            <p>Cyclia IA no está disponible mientras falte su autorización. El contacto de privacidad y el canal de soporte todavía no están definidos.</p>
+            <p>Camilapp IA no está disponible mientras falte su autorización. El contacto de privacidad y el canal de soporte todavía no están definidos.</p>
             <p className="mb-0">[PENDIENTE: correo de contacto para privacidad]</p>
           </section>
         )}

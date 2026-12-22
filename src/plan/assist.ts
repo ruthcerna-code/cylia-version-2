@@ -12,7 +12,7 @@ export const assistTurnSchema = z.object({
 export const assistRequestSchema = z.object({
   /** Single description, kept for older clients. */
   texto: z.string().trim().min(1).max(800).optional(),
-  /** The whole conversation with Cyclia, oldest first. */
+  /** The whole conversation with Camilapp, oldest first. */
   mensajes: z.array(assistTurnSchema).max(30).optional(),
   /** Her local date, so "el viernes" can be turned into a date. */
   hoy: z.string().regex(DATE_TEXT).optional(),
@@ -40,7 +40,7 @@ export type AssistAnalysis = {
 
 const EFFORTS: ActivityEffort[] = ['bajo', 'medio', 'alto'];
 
-export const ASSIST_ACTIVITY_SYSTEM_PROMPT = `Eres Cyclia, la asistente de la app CYCLIA. Conversas con una persona sobre una actividad que quiere realizar. Tu tarea es entender el alcance de la actividad, ordenarla y estimar el trabajo. Lee toda la conversación: sus respuestas completan lo que dijo antes.
+export const ASSIST_ACTIVITY_SYSTEM_PROMPT = `Eres Camilapp, la asistente de la app CAMILAPP. Conversas con una persona sobre una actividad que quiere realizar. Tu tarea es entender el alcance de la actividad, ordenarla y estimar el trabajo. Lee toda la conversación: sus respuestas completan lo que dijo antes.
 
 Si falta algo esencial para entender qué hay que hacer, o el alcance es demasiado vago para estimar el trabajo, no inventes la actividad. Haz una sola pregunta concreta y breve. No repitas una pregunta que ya respondió.
 

@@ -12,7 +12,7 @@ export function DraftBanner() {
 const SUMMARY = [
   {
     title: 'Qué se guarda',
-    points: ['Tu cuenta y el perfil de ciclo que tú escribes.', 'Registros de sueño, ánimo, dolor y notas.', 'Actividades que agendas, en la base de Cyclia.', 'La decisión de esta política, sin guardar tu dirección IP.'],
+    points: ['Tu cuenta y el perfil de ciclo que tú escribes.', 'Registros de sueño, ánimo, dolor y notas.', 'Actividades que agendas, en la base de Camilapp.', 'La decisión de esta política, sin guardar tu dirección IP.'],
   },
   {
     title: 'Para qué',
@@ -56,14 +56,14 @@ export function PrivacyDetails() {
           <li>Cuenta: sesión anónima o usuario creado por la administración.</li>
           <li>Perfil: nombre, edad, nacimiento, peso, estatura, correo opcional, inicio del último periodo, duración del ciclo y del periodo, anticonceptivo y condiciones marcadas.</li>
           <li>Registros diarios y, si autorizas el asistente, los mensajes del chat.</li>
-          <li>Actividades: título, fecha, horario y notas. Se guardan en la base de Cyclia.</li>
+          <li>Actividades: título, fecha, horario y notas. Se guardan en la base de Camilapp.</li>
         </ul>
       </section>
       <section className="rounded-[20px] bg-[#FFF8EE] p-4">
         <h2 className="m-0 text-base font-extrabold">Servicios</h2>
         <ul className="mb-0 mt-2 list-disc space-y-1 pl-4">
           <li>Firebase guarda el acceso y los datos. Cada sesión lee solo lo suyo.</li>
-          <li>El servidor de Cyclia atiende al asistente. El asistente usa Claude, de Anthropic. La clave de la IA permanece en el servidor y solo se usa si autorizas esa opción.</li>
+          <li>El servidor de Camilapp atiende al asistente. El asistente usa Claude, de Anthropic. La clave de la IA permanece en el servidor y solo se usa si autorizas esa opción.</li>
           <li>No hay una herramienta de analítica de audiencia en esta aplicación.</li>
         </ul>
       </section>
@@ -146,9 +146,9 @@ export function TermsDraft() {
       <DraftBanner />
       <h1 className="m-0 text-[26px] font-extrabold">Términos de uso (borrador)</h1>
       <section className="rounded-[20px] bg-[#FFF8EE] p-4">
-        <p className="m-0">Cyclia es una aplicación educativa de bienestar. Calcula una estimación del ciclo a partir de los datos que registra la persona. No diagnostica, no receta y no reemplaza a un profesional de salud.</p>
+        <p className="m-0">Camilapp es una aplicación educativa de bienestar. Calcula una estimación del ciclo a partir de los datos que registra la persona. No diagnostica, no receta y no reemplaza a un profesional de salud.</p>
         <p className="mb-0 mt-2">La cuenta puede ser anónima o un usuario creado por la administración. Las funciones de salud permanecen cerradas hasta que se registren las decisiones obligatorias de la versión vigente.</p>
-        <p className="mb-0 mt-2">Rechazar el asistente no quita el seguimiento del ciclo. Las actividades quedan en la base de Cyclia. Retirar la autorización de salud cierra ese seguimiento y no borra por sí solo el historial.</p>
+        <p className="mb-0 mt-2">Rechazar el asistente no quita el seguimiento del ciclo. Las actividades quedan en la base de Camilapp. Retirar la autorización de salud cierra ese seguimiento y no borra por sí solo el historial.</p>
       </section>
       <section className="rounded-[20px] bg-[#FFF6CF] p-4">
         <h2 className="m-0 text-base font-extrabold">Pendiente de completar antes de publicar</h2>

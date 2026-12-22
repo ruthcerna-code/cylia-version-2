@@ -7,7 +7,7 @@ import { energyBandFromLog, PHASE_LABEL } from '../plan/dayContext';
 
 /** A "month" of records is 30 days counted from her first record. */
 export const BEHAVIOR_BLOCK_DAYS = 30;
-/** Records needed inside a month before Cyclia describes a pattern. */
+/** Records needed inside a month before Camilapp describes a pattern. */
 export const BEHAVIOR_MIN_RECORDS = 10;
 
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];

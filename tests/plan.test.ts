@@ -70,7 +70,7 @@ describe('Propuesta de duración (src/plan/proposal.ts)', () => {
   });
 });
 
-describe('Cyclia te asiste (src/plan/assist.ts)', () => {
+describe('Camilapp te asiste (src/plan/assist.ts)', () => {
   const valid = {
     necesita_datos: false, pregunta: null, nombre: 'Preparar presentación', descripcion: 'Ordenar el contenido.',
     pasos: ['Definir objetivo', 'Armar diapositivas'], esfuerzo: 'alto', esfuerzo_motivo: 'Es orientativa.', duracion_min: 118,

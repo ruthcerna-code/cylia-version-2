@@ -4,7 +4,7 @@ import { PHASE_LABEL } from '../plan/dayContext';
 import { analyzeCycle } from './cycleModel';
 import { readSleep } from './recordCompare';
 
-/** Days she needs to have been registering before Cyclia shows a pattern. */
+/** Days she needs to have been registering before Camilapp shows a pattern. */
 export const PATTERN_MIN_DAYS = 14;
 /** Records with energy needed inside the window. */
 export const PATTERN_MIN_RECORDS = 10;

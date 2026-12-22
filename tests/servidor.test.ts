@@ -84,7 +84,7 @@ describe('POST /api/analyze', () => {
     expect(res.status).toBe(400);
   });
 
-  it('usa Claude Haiku 5.5 con esfuerzo bajo y las reglas de Cyclia', async () => {
+  it('usa Claude Haiku 5.5 con esfuerzo bajo y las reglas de Camilapp', async () => {
     create.mockResolvedValueOnce(reply('🌸 Resumen del día\nEnergía baja.'));
     const res = await request(await loadApp()).post('/api/analyze').send({ context });
     expect(res.status).toBe(200);
@@ -92,7 +92,7 @@ describe('POST /api/analyze', () => {
     const params = create.mock.calls[0][0];
     expect(params.model).toBe('claude-haiku-5-5');
     expect(params.output_config).toEqual({ effort: 'low' });
-    expect(params.system).toMatch(/Cyclia no diagnostica ni receta/);
+    expect(params.system).toMatch(/Camilapp no diagnostica ni receta/);
     expect(params.messages).toHaveLength(1);
     expect(params.messages[0].content).toMatch(/Fase estimada: Lútea/);
   });
@@ -131,16 +131,16 @@ describe('POST /api/chat', () => {
   });
 
   it('envía el historial empezando por un mensaje de ella y termina con la pregunta nueva', async () => {
-    create.mockResolvedValueOnce(reply('Respuesta de Cyclia'));
+    create.mockResolvedValueOnce(reply('Respuesta de Camilapp'));
     const chatHistory = [
-      { role: 'assistant', content: '¡Hola! Soy Cyclia.' },
+      { role: 'assistant', content: '¡Hola! Soy Camilapp.' },
       { role: 'user', content: '¿Qué fase es?' },
       { role: 'assistant', content: 'Lútea, estimada.' },
       { role: 'user', content: '' },
     ];
     const res = await request(await loadApp()).post('/api/chat').send({ message: '¿Y mañana?', chatHistory, context });
     expect(res.status).toBe(200);
-    expect(res.body.reply).toBe('Respuesta de Cyclia');
+    expect(res.body.reply).toBe('Respuesta de Camilapp');
     const { messages, system } = create.mock.calls[0][0];
     expect(messages.map((m: { role: string }) => m.role)).toEqual(['user', 'assistant', 'user']);
     expect(messages.at(-1).content).toBe('¿Y mañana?');
